@@ -1,0 +1,30 @@
+{
+ "id": "./",
+ "name": "Makan Halal di Jepang",
+ "short_name": "Makan Halal",
+ "description": "Restoran halal di Tokyo, Gunung Fuji, dan Hokkaido dengan rute Google Maps.",
+ "lang": "id",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#eef6dc",
+ "theme_color": "#a9cf4c",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
