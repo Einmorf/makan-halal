@@ -1,6 +1,6 @@
 // Memperbarui komunitas.json dari OpenStreetMap (ODbL). Dijalankan otomatis oleh GitHub Actions.
 import fs from "node:fs";
-const HOST = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://overpass.private.coffee/api/interpreter"];
+const HOST = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter"];
 // area: [selatan, barat, utara, timur]. Urutan penting: yang lebih sempit dulu.
 export const BOX = { okubo: [35.6975, 139.695, 35.7045, 139.7055], shinjuku: [35.682, 139.68, 35.716, 139.735], asakusa: [35.704, 139.788, 35.726, 139.806], ueno: [35.695, 139.763, 35.724, 139.788], fuji: [35.44, 138.68, 35.56, 138.83], sapporo: [42.97, 141.25, 43.13, 141.45], otaru: [43.14, 140.95, 43.23, 141.06], furano: [43.28, 142.33, 43.65, 142.55], asahikawa: [43.7, 142.28, 43.83, 142.5], chitose: [42.76, 141.6, 42.86, 141.72] };
 const norm = s => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "");
@@ -55,13 +55,13 @@ async function main() {
   const D = JSON.parse(fs.readFileSync("data.json", "utf8"));
   const q = `[out:json][timeout:90];(${Object.values(BOX).map(b => `nwr["amenity"~"^(restaurant|fast_food|cafe)$"]["diet:halal"~"^(yes|only)$"](${b});`).join("")});out center tags;`;
   let els = null;
-  for (let k = 0; k < 9 && !els; k++) {
-    const u = HOST[k % 3];
+  for (let k = 0; k < 12 && !els; k++) {
+    const u = HOST[k % HOST.length];
     try {
       const r = await fetch(u, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded", "user-agent": "makan-halal/1.0 (github.com/Einmorf/makan-halal)" }, body: "data=" + encodeURIComponent(q), signal: AbortSignal.timeout(100000) });
       const j = JSON.parse(await r.text()); if (j.elements?.length) els = j.elements; else console.log(u, "kosong", j.remark || "");
     } catch (e) { console.log(u, String(e).slice(0, 120)); }
-    if (!els) await new Promise(r => setTimeout(r, 15000 * (k + 1)));
+    if (!els) await new Promise(r => setTimeout(r, 5000 * (k + 1)));
   }
   if (!els) { console.error("OpenStreetMap tidak bisa dihubungi. Data lama dibiarkan."); process.exit(1); }
   const o = build(els, D, new Date().toISOString().slice(0, 10));
