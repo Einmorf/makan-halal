@@ -1,0 +1,291 @@
+{
+ "checked": "2026-12-22",
+ "hours": {},
+ "places": [
+  {
+   "id": "osm-n10137262817",
+   "a": "ueno",
+   "ic": "kebab",
+   "n": "Antep Kebab",
+   "w": "Kebab dan Timur Tengah",
+   "t": 4,
+   "h": null,
+   "i": [],
+   "m": [],
+   "q": "Antep Kebab Tokyo",
+   "ll": "35.698472,139.770225",
+   "ad": "",
+   "j": "",
+   "s": "https://www.openstreetmap.org/node/10137262817"
+  },
+  {
+   "id": "osm-n10269991515",
+   "a": "ueno",
+   "ic": "ramen",
+   "n": "T's TanTan Ecute Ueno",
+   "w": "Ramen dan mi",
+   "t": 4,
+   "h": [
+    [
+     "06",
+     "10:00-21:00"
+    ],
+    [
+     "12345",
+     "10:00-22:00"
+    ]
+   ],
+   "i": [
+    "Ditandai semua menunya halal",
+    "Jam dari OpenStreetMap, cek dulu"
+   ],
+   "m": [],
+   "q": "T's TanTan Ecute Ueno Tokyo",
+   "ll": "35.714178,139.777241",
+   "ad": "1-1, 上野七丁目, 台東区",
+   "j": "",
+   "s": "https://www.openstreetmap.org/node/10269991515"
+  },
+  {
+   "id": "osm-n10734907205",
+   "a": "sapporo",
+   "ic": "cafe",
+   "n": "agt",
+   "w": "Kafe",
+   "t": 4,
+   "h": null,
+   "i": [],
+   "m": [],
+   "q": "agt Sapporo",
+   "ll": "43.038464,141.355392",
+   "ad": "",
+   "j": "",
+   "s": "https://www.openstreetmap.org/node/10734907205"
+  },
+  {
+   "id": "osm-n11276618977",
+   "a": "fuji",
+   "ic": "curry",
+   "n": "The Spice Hut",
+   "w": "Masakan Asia",
+   "t": 4,
+   "h": [
+    [
+     "0123456",
+     "11:00-21:00"
+    ]
+   ],
+   "i": [
+    "Jam dari OpenStreetMap, cek dulu"
+   ],
+   "m": [],
+   "q": "The Spice Hut Fujikawaguchiko",
+   "ll": "35.503067,138.769705",
+   "ad": "4224-4, 船津, 富士河口湖町",
+   "j": "",
+   "s": "https://www.openstreetmap.org/node/11276618977"
+  },
+  {
+   "id": "osm-n13356790953",
+   "a": "fuji",
+   "ic": "curry",
+   "n": "Kariamudhu",
+   "w": "Masakan Asia",
+   "t": 4,
+   "h": [
+    [
+     "06",
+     "11:30-16:00"
+    ],
+    [
+     "45",
+     "11:30-15:00"
+    ]
+   ],
+   "i": [
+    "Jam dari OpenStreetMap, cek dulu"
+   ],
+   "m": [],
+   "q": "Kariamudhu Fujikawaguchiko",
+   "ll": "35.492684,138.803836",
+   "ad": "6-28, 下吉田三丁目, 富士吉田市",
+   "j": "",
+   "s": "https://www.openstreetmap.org/node/13356790953"
+  },
+  {
+   "id": "osm-n13651521747",
+   "a": "asakusa",
+   "ic": "curry",
+   "n": "Sukiyaki KAWASHINA",
+   "w": "Masakan Asia",
+   "t": 4,
+   "h": [
+    [
+     "0123456",
+     "11:00-15:00",
+     "17:00-20:00"
+    ]
+   ],
+   "i": [
+    "Jam dari OpenStreetMap, cek dulu"
+   ],
+   "m": [],
+   "q": "Sukiyaki KAWASHINA Tokyo",
+   "ll": "35.711211,139.792625",
+   "ad": "16-9 MGビル2F, 雷門一丁目, 台東区",
+   "j": "",
+   "s": "https://www.openstreetmap.org/node/13651521747"
+  },
+  {
+   "id": "osm-n14140294364",
+   "a": "asakusa",
+   "ic": "ramen",
+   "n": "Halal and Vegan Ramen Dattebayo!",
+   "w": "Ramen dan mi",
+   "t": 4,
+   "h": null,
+   "i": [],
+   "m": [],
+   "q": "Halal and Vegan Ramen Dattebayo! Tokyo",
+   "ll": "35.714801,139.801691",
+   "ad": "",
+   "j": "",
+   "s": "https://www.openstreetmap.org/node/14140294364"
+  },
+  {
+   "id": "osm-n14289390601",
+   "a": "asakusa",
+   "ic": "kebab",
+   "n": "Tadım Turkish Restaurant & Halal Kebab",
+   "w": "Kebab dan Timur Tengah",
+   "t": 4,
+   "h": [
+    [
+     "0123456",
+     "10:00-22:00"
+    ]
+   ],
+   "i": [
+    "Ditandai semua menunya halal",
+    "Jam dari OpenStreetMap, cek dulu"
+   ],
+   "m": [],
+   "q": "Tadım Turkish Restaurant & Halal Kebab Tokyo",
+   "ll": "35.724261,139.792821",
+   "ad": "30-11, 千束三丁目, 台東区",
+   "j": "",
+   "s": "https://www.openstreetmap.org/node/14289390601"
+  },
+  {
+   "id": "osm-n14418700501",
+   "a": "asakusa",
+   "ic": "don",
+   "n": "Saizan",
+   "w": "Masakan Jepang",
+   "t": 4,
+   "h": null,
+   "i": [],
+   "m": [],
+   "q": "Saizan Tokyo",
+   "ll": "35.711754,139.795000",
+   "ad": "21-3, 浅草一丁目, 台東区",
+   "j": "",
+   "s": "https://www.openstreetmap.org/node/14418700501"
+  },
+  {
+   "id": "osm-n1916530505",
+   "a": "ueno",
+   "ic": "kebab",
+   "n": "Moses's Kebab",
+   "w": "Kebab dan Timur Tengah",
+   "t": 4,
+   "h": null,
+   "i": [],
+   "m": [],
+   "q": "Moses's Kebab Tokyo",
+   "ll": "35.701697,139.770411",
+   "ad": "",
+   "j": "",
+   "s": "https://www.openstreetmap.org/node/1916530505"
+  },
+  {
+   "id": "osm-n3808440554",
+   "a": "ueno",
+   "ic": "curry",
+   "n": "Sultan Indian & Pakistan Restaurant",
+   "w": "Masakan Asia",
+   "t": 4,
+   "h": null,
+   "i": [],
+   "m": [],
+   "q": "Sultan Indian & Pakistan Restaurant Tokyo",
+   "ll": "35.703485,139.775565",
+   "ad": "",
+   "j": "",
+   "s": "https://www.openstreetmap.org/node/3808440554"
+  },
+  {
+   "id": "osm-n4244281889",
+   "a": "fuji",
+   "ic": "don",
+   "n": "Shuju",
+   "w": "Masakan Jepang",
+   "t": 4,
+   "h": [
+    [
+     "123456",
+     "18:00-23:00"
+    ]
+   ],
+   "i": [
+    "Jam dari OpenStreetMap, cek dulu"
+   ],
+   "m": [],
+   "q": "Shuju Fujikawaguchiko",
+   "ll": "35.496569,138.787973",
+   "ad": "10-15, 旭, 富士吉田市",
+   "j": "",
+   "s": "https://www.openstreetmap.org/node/4244281889"
+  },
+  {
+   "id": "osm-n5006417796",
+   "a": "ueno",
+   "ic": "kebab",
+   "n": "EUSA",
+   "w": "Kebab dan Timur Tengah",
+   "t": 4,
+   "h": [
+    [
+     "0123456",
+     "11:00-23:00"
+    ]
+   ],
+   "i": [
+    "Ditandai semua menunya halal",
+    "Jam dari OpenStreetMap, cek dulu"
+   ],
+   "m": [],
+   "q": "EUSA Tokyo",
+   "ll": "35.702644,139.777585",
+   "ad": "",
+   "j": "",
+   "s": "https://www.openstreetmap.org/node/5006417796"
+  },
+  {
+   "id": "osm-w88982688",
+   "a": "ueno",
+   "ic": "kebab",
+   "n": "Star Kebab",
+   "w": "Kebab dan Timur Tengah",
+   "t": 4,
+   "h": null,
+   "i": [],
+   "m": [],
+   "q": "Star Kebab Tokyo",
+   "ll": "35.701377,139.770902",
+   "ad": "10, 外神田三丁目",
+   "j": "",
+   "s": "https://www.openstreetmap.org/way/88982688"
+  }
+ ]
+}
