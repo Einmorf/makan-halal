@@ -2,198 +2,237 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Makan halal di Jepang</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="Daftar restoran halal di Tokyo, Gunung Fuji, dan Hokkaido dengan rute Google Maps.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#eef6dc" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f120c" media="(prefers-color-scheme: dark)">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Makan Halal"><meta name="apple-mobile-web-app-status-bar-style" content="default">
-<style>
-.pwa{margin-top:12px;background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:12px;font-size:14px}
-.pwa[hidden],.off[hidden]{display:none}
-.pwa p{flex:1}.pwa b{display:block;font-size:15px}
-.pwa button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--lime);color:#151a10;font-weight:700}
-.pwa .x{background:none;color:var(--mute);font-weight:600;padding:0 6px}
-.off{position:fixed;z-index:99;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom));background:var(--hot);color:#151a10;font-weight:600;font-size:14px;padding:9px 16px;border-radius:999px;white-space:nowrap}
-</style>
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Makan Halal">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link crossorigin href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--lime:#a9cf4c;--lime-2:#c9e38a;--bg:light-dark(#eef6dc,#0f120c);--panel:light-dark(#ffffff,#1b2115);--ink:light-dark(#151a10,#eef4e2);--mute:light-dark(#5d6852,#a7b394);--blk:light-dark(#171a14,#262d1e);--line:light-dark(#dbe6c4,#2c3522);--hot:#ff7a45;--ok:light-dark(#3f7d12,#a9cf4c)}
+/* Token: warna, ukuran, jarak, sudut, gerak. Semua komponen mengambil nilai dari sini. */
+:root{color-scheme:light dark;
+--lime:#a9cf4c;--lime-2:#c9e38a;--on-lime:#151a10;--bg:light-dark(#eef6dc,#0f120c);--panel:light-dark(#fff,#1b2115);--ink:light-dark(#151a10,#eef4e2);--mute:light-dark(#566049,#a7b394);--blk:light-dark(#171a14,#2a3220);--on-blk:#fff;--on-blk-2:#cfd6c2;--line:light-dark(#dbe6c4,#2e3723);--ok:light-dark(#3f6f0c,#b9dd63);--warn:light-dark(#a83c0c,#ff9a70);--hot:#ff7a45;
+--f1:13px;--f2:15px;--f3:17px;--f4:20px;--f5:32px;
+--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;
+--r1:14px;--r2:22px;--r3:30px;--rf:999px;
+--t1:140ms;--t2:280ms;--ease:cubic-bezier(.2,.8,.2,1);
+--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px);--kb:0px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-h1,h2,h3,p{margin:0}
-button{font:inherit;color:inherit;cursor:pointer}
-a{color:inherit}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{margin:0;background:#12150e;color:var(--ink);font:var(--f2)/1.5 Lexend,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+a{color:inherit}svg{display:block}
 :focus-visible{outline:3px solid var(--hot);outline-offset:2px}
-.scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+.hs{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.hs::-webkit-scrollbar{display:none}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Kerangka */
+.shell{position:fixed;inset:0;background:var(--bg);overflow:hidden;transition:transform var(--t2) var(--ease),border-radius var(--t2) var(--ease)}
+.left{position:absolute;inset:0;overflow:hidden;transition:transform var(--t2) var(--ease)}
+.pager{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:none}
+.pager::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;height:100%;overflow-y:auto;overscroll-behavior-y:contain;scroll-snap-align:start;scroll-snap-stop:always;padding:calc(var(--top) + 64px) 18px calc(var(--bot) + 120px);scrollbar-width:thin}
+.bar{position:absolute;z-index:5;left:0;right:0;top:0;height:calc(var(--top) + 60px);padding:var(--top) 10px 0;display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:var(--s2);background:color-mix(in srgb,var(--bg) calc(var(--c,0)*100%),transparent);border-bottom:1px solid color-mix(in srgb,var(--line) calc(var(--c,0)*100%),transparent)}
+.ib{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;transition:background var(--t1)}
+.ib:active{background:var(--line)}
+.bar .mini{font-weight:700;font-size:var(--f3);opacity:var(--c,0);transform:translateY(calc((1 - var(--c,0))*10px));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clock{font-size:var(--f1);font-weight:600;color:var(--mute);padding-right:8px;font-variant-numeric:tabular-nums}
+.big{font-size:var(--f5);font-weight:800;line-height:1.08;letter-spacing:-.025em;transform-origin:left bottom;text-wrap:balance}
+.lead{color:var(--mute);margin-top:6px;max-width:44ch}
+
+/* Pilihan wilayah dan area */
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--panel);border-radius:var(--rf);padding:4px;margin-top:var(--s4)}
+.seg button{min-height:44px;border-radius:var(--rf);text-align:center;font-weight:600;color:var(--mute);transition:background var(--t1),color var(--t1)}
+.seg button[aria-pressed=true],.seg button[aria-selected=true]{background:var(--blk);color:var(--on-blk)}
+.chips{display:flex;gap:var(--s2);margin:var(--s3) -18px 0;padding:0 18px}
+.chip{flex:none;min-height:44px;padding:0 14px;border-radius:var(--rf);background:var(--panel);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;transition:background var(--t1)}
+.chip small{font-size:var(--f1);font-weight:500;color:var(--mute)}
+.chip[aria-pressed=true]{background:var(--lime);color:var(--on-lime)}.chip[aria-pressed=true] small{color:var(--on-lime)}
+.chip .ic{width:16px;height:16px;stroke-width:2.6}
+.act{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
+.act .chip{background:var(--blk);color:var(--on-blk)}.act.pl .chip{background:var(--panel);color:var(--ink)}
+
+/* Daftar: satu panel per area */
+.sec{display:flex;justify-content:space-between;align-items:end;gap:var(--s3);margin:var(--s5) 0 var(--s2)}
+.sec h2{font-size:var(--f4);font-weight:700;line-height:1.2}.sec p{font-size:var(--f1);color:var(--mute);margin-top:2px}
+.sec a{flex:none;font-size:14px;font-weight:600;min-height:44px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ok)}
+.sec a .ic{width:18px;height:18px}
+.grp{background:var(--panel);border-radius:var(--r2);overflow:hidden}
+.row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 52px;align-items:start;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.row+.row::before{content:"";position:absolute;top:0;left:92px;right:0;height:1px;background:var(--line)}
+.row .open{display:grid;grid-template-columns:64px minmax(0,1fr);gap:var(--s3);padding:14px 0 14px 16px;width:100%;align-items:center;transition:background var(--t1)}
+.row .open:active{background:var(--line)}.row.cur{background:color-mix(in srgb,var(--lime) 20%,var(--panel))}
+.ill{width:64px;height:64px;border-radius:var(--r1);background:var(--lime-2);display:grid;place-items:center}.ill svg{width:52px;height:52px}
+.row h3{font-size:16px;font-weight:700;line-height:1.25}
+.row .sub{font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:4px;font-size:var(--f1);font-weight:600;align-items:center}
+.fx .pz{font-size:var(--f2);font-weight:700;font-variant-numeric:tabular-nums}
+.tier{display:inline-flex;align-items:center;gap:4px}.tier .ic{width:16px;height:16px;stroke-width:2.4}
+.t1{color:var(--ok)}.t2,.t3{color:var(--ink)}.t4{color:var(--warn)}
+.st{display:inline-flex;align-items:center;gap:6px;color:var(--mute)}.st::before{content:"";width:8px;height:8px;border-radius:50%;border:2px solid currentColor}
+.st.on{color:var(--ok)}.st.on::before{background:currentColor}
+.bm{width:52px;height:52px;display:grid;place-items:center;color:var(--mute);margin-top:6px}
+.bm[aria-pressed=true]{color:var(--ok)}.bm[aria-pressed=true] path{fill:var(--lime);stroke:var(--ok)}
+.pop .ic{animation:pop .36s var(--ease)}@keyframes pop{40%{transform:scale(1.35) rotate(-8deg)}}
+.more{width:100%;min-height:52px;text-align:center;font-weight:600;border-top:1px solid var(--line);color:var(--ok)}
+.hint{font-size:var(--f1);color:var(--mute);margin-top:var(--s3)}
+.empty{background:var(--panel);border-radius:var(--r2);padding:var(--s5) var(--s4);margin-top:var(--s4)}
+.empty b{display:block;font-size:var(--f3)}.empty p{color:var(--mute);margin-top:4px}
+.btn{min-height:48px;padding:0 18px;border-radius:var(--rf);background:var(--blk);color:var(--on-blk);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:var(--s3)}
+.btn.lime{background:var(--lime);color:var(--on-lime)}.btn .ic{width:20px;height:20px}
+
+/* Buka: jumlah tempat buka per jam */
+.now{background:var(--blk);color:var(--on-blk);border-radius:var(--r3);padding:18px 18px 14px;margin-top:var(--s4)}
+.now .n{display:flex;align-items:baseline;gap:10px}.now .n b{font-size:56px;font-weight:800;line-height:1;color:var(--lime);font-variant-numeric:tabular-nums}
+.now .n span{color:var(--on-blk-2)}
+.hb{position:relative;margin-top:var(--s3)}.hb .bars{display:flex;align-items:flex-end;gap:3px;height:72px}
+.hb i{flex:1;background:#56613f;border-radius:4px 4px 2px 2px;min-height:3px;transition:background var(--t1)}.hb i.sel{background:var(--lime)}
+.hb input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;touch-action:none}
+.hb:focus-within{outline:3px solid var(--hot);outline-offset:4px;border-radius:6px}
+.hx{display:flex;justify-content:space-between;font-size:var(--f1);color:var(--on-blk-2);margin-top:6px}
+.now .back2{font-size:14px;font-weight:600;min-height:44px;color:var(--lime);margin-top:2px}
+
+/* Rencana */
+.prog{background:var(--lime);color:var(--on-lime);border-radius:var(--r3);padding:18px;margin-top:var(--s4)}
+.prog b{font-size:var(--f4);line-height:1.2;display:block}.prog .tr{height:14px;border-radius:9px;background:#7f9f34;overflow:hidden;margin-top:var(--s3)}
+.prog .tr i{display:block;height:100%;background:var(--on-lime);border-radius:9px;transition:width .5s var(--ease)}
+.pr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:var(--s3);align-items:center;padding:14px 16px;text-decoration:none;min-height:72px}
+.pr+.pr{border-top:1px solid var(--line)}.pr .ic{color:var(--ok)}.pr>span:first-child{width:44px;height:44px;border-radius:50%;background:color-mix(in srgb,var(--lime) 35%,var(--panel));display:grid;place-items:center}
+.pr b{display:block;font-size:16px;line-height:1.3}.pr em{font-style:normal;color:var(--mute);font-size:14px}.pr>strong{color:var(--ok);font-size:14px}
+
+/* Tab bar melayang */
+.dock{position:absolute;z-index:8;left:16px;right:16px;bottom:calc(var(--bot) + 14px);display:flex;justify-content:center;gap:10px;align-items:center;pointer-events:none}
+.dock>*{pointer-events:auto}
+.tabs{position:relative;flex:1;max-width:320px;height:66px;background:var(--blk);border-radius:var(--rf);padding:5px;display:grid;grid-template-columns:repeat(4,1fr);transition:max-width var(--t2) var(--ease),height var(--t2) var(--ease)}
+.tabs .ind{position:absolute;left:5px;top:5px;bottom:5px;width:calc((100% - 10px)/4);border-radius:var(--rf);background:var(--lime);transform:translateX(calc(var(--x,0)*100%))}
+.tabs button{position:relative;display:grid;place-items:center;align-content:center;gap:1px;color:var(--on-blk-2);font-size:12px;font-weight:600;border-radius:var(--rf);transition:color var(--t1)}
+.tabs button[aria-current=page]{color:var(--on-lime)}
+.tabs button span{height:17px;line-height:17px;overflow:hidden;transition:height var(--t2) var(--ease),opacity var(--t1)}
+.fab{flex:none;width:66px;height:66px;border-radius:50%;background:var(--blk);color:var(--on-blk);display:grid;place-items:center;position:relative;transition:width var(--t2) var(--ease),height var(--t2) var(--ease)}
+.fab .nb{position:absolute;top:2px;right:2px;min-width:22px;height:22px;border-radius:11px;background:var(--hot);color:#151a10;font-size:var(--f1);font-weight:700;display:grid;place-items:center;padding:0 5px}
+.dock.sm .tabs{max-width:216px;height:52px}.dock.sm .tabs button span{height:0;opacity:0}.dock.sm .fab{width:52px;height:52px}
+.tabs .on .needle{transform-origin:12px 12px;animation:spin .6s var(--ease)}@keyframes spin{from{transform:rotate(-200deg)}}
+.tabs .on .hand{transform-origin:12px 12px;animation:spin .6s var(--ease)}
+.tabs .on .flag{animation:drop .45s var(--ease)}@keyframes drop{from{transform:translateY(-7px)}60%{transform:translateY(2px)}}
+.tabs .on .moon{transform-origin:12px 12px;animation:swing .6s var(--ease)}@keyframes swing{from{transform:rotate(-50deg)}60%{transform:rotate(12deg)}}
+
+/* Cari: tombol yang tumbuh jadi menu, kolom ketik di bawah */
+.scrim{position:absolute;inset:0;z-index:9;background:#0b0e08a6;opacity:0;pointer-events:none;transition:opacity var(--t2)}
+.scrim.on{opacity:1;pointer-events:auto}
+.grow{position:absolute;z-index:10;left:10px;right:10px;bottom:calc(var(--bot) + 10px + var(--kb));height:min(640px,calc(100% - var(--top) - var(--bot) - var(--kb) - 40px));background:var(--panel);border-radius:var(--r3);display:flex;flex-direction:column;clip-path:inset(calc(100% - 66px) 6px 4px calc(100% - 72px) round 33px);visibility:hidden;transition:clip-path var(--t2) var(--ease),visibility 0s var(--t2)}
+.grow.on{clip-path:inset(0 round 30px);visibility:visible;transition:clip-path var(--t2) var(--ease)}
+.gb{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:18px 18px 8px}
+.gb h2{font-size:var(--f3);font-weight:700;margin:var(--s5) 0 var(--s2)}.gb h2:first-child{margin-top:0}
+.gb .wrap{display:flex;flex-wrap:wrap;gap:var(--s2)}.gb .chip{background:var(--bg)}.gb .chip[aria-pressed=true]{background:var(--lime)}
+.gb .chip svg.f{width:26px;height:26px;margin-left:-4px}
+.gb .grp{margin:0 -18px;border-radius:0;background:none}
+.gf{padding:10px 12px 12px;border-top:1px solid var(--line);display:grid;gap:10px}
+.gf .btn{margin:0;width:100%;min-height:52px;font-size:16px}
+.find{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:8px}
+.find label{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:var(--rf);padding:0 16px;border:2px solid transparent}.find label:focus-within{border-color:var(--lime)}
+.find input{flex:1;min-height:48px;border:0;background:none;color:inherit;font:inherit;font-size:16px;outline:0}
+.find input::-webkit-search-cancel-button{filter:grayscale(1)}
+.find .x{width:52px;height:52px;border-radius:50%;background:var(--blk);color:var(--on-blk);display:grid;place-items:center}
+
+/* Detail */
+.det{position:absolute;inset:0;z-index:20;background:var(--bg);transform:translateX(100%);visibility:hidden;transition:transform var(--t2) var(--ease),visibility 0s var(--t2);touch-action:pan-y}
+.det.on{transform:none;visibility:visible;transition:transform var(--t2) var(--ease)}
+.drag,.drag~*,.drag *{transition:none!important}
+.dsc{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;padding:calc(var(--top) + 64px) 18px calc(var(--bot) + 112px);touch-action:pan-y}
+.hero{background:var(--lime);color:var(--on-lime);border-radius:var(--r3);padding:18px;display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:var(--s2);align-items:center}
+.hero h1{font-size:28px;font-weight:800;line-height:1.08;letter-spacing:-.02em}.hero p{margin-top:6px}.hero>svg{width:112px;height:112px}
+.hero .tier{margin-top:10px;font-weight:700;font-size:14px;color:var(--on-lime)}.hero .tier .ic{width:20px;height:20px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--blk);color:var(--on-blk);border-radius:var(--r2);margin-top:var(--s3)}
+.facts div{padding:14px 12px}.facts div+div{border-left:1px solid #ffffff26}
+.facts b{display:block;font-size:19px;font-weight:800;line-height:1.15;color:var(--lime);font-variant-numeric:tabular-nums}.facts span{display:block;font-size:var(--f1);color:var(--on-blk-2);margin-top:4px;line-height:1.35}
+.blk{background:var(--panel);border-radius:var(--r2);padding:16px;margin-top:var(--s3)}
+.blk h2{font-size:var(--f3);font-weight:700;margin-bottom:6px}.blk .q{color:var(--mute);font-size:14px;margin-top:6px}
+.pts li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;padding:4px 0}.pts li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--lime);margin-top:.5em}
+.kv li{display:flex;justify-content:space-between;gap:var(--s3);padding:9px 0;border-bottom:1px solid var(--line)}.kv li:last-child{border:0}.kv .me{font-weight:700}.kv b{white-space:nowrap;font-variant-numeric:tabular-nums}.kv .off{color:var(--warn)}
+.chart{display:flex;align-items:flex-end;gap:4px;height:96px;margin-top:10px}.chart i{flex:1;border-radius:6px 6px 3px 3px;background:var(--lime-2)}.chart i.l2{background:var(--lime)}.chart i.l3{background:var(--blk)}.chart i.cur{outline:3px solid var(--hot);outline-offset:1px}
+.cx{display:flex;gap:4px;margin-top:6px}.cx span{flex:1;text-align:center;font-size:12px;color:var(--mute)}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:var(--f1);color:var(--mute);margin-top:8px}.lg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--k)}
+.cta{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:16px 16px calc(var(--bot) + 14px);display:grid;grid-template-columns:minmax(0,1fr) 60px 60px;gap:var(--s2);background:linear-gradient(to top,var(--bg) 72%,transparent)}
+.go{min-height:60px;border-radius:var(--rf);background:var(--blk);color:var(--on-blk);font-weight:700;font-size:var(--f3);text-decoration:none;display:flex;align-items:center;justify-content:center;gap:10px}.go .ic{color:var(--lime)}.go:active{transform:scale(.98)}
+.rd{width:60px;height:60px;border-radius:50%;background:var(--panel);display:grid;place-items:center}.rd[aria-pressed=true] path{fill:var(--lime)}
+.ph0{display:none}
+
+/* Tahan: pintasan */
+.ctx{position:absolute;inset:0;z-index:30;background:#0b0e08b3;display:grid;place-items:center;padding:20px;animation:fade var(--t1)}@keyframes fade{from{opacity:0}}
+.ctx>div{width:min(360px,100%);animation:rise var(--t2) var(--ease)}@keyframes rise{from{transform:scale(.92)}}
+.ctx .hd{background:var(--panel);border-radius:var(--r2);padding:14px 16px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:var(--s3);align-items:center}
+.ctx ul{background:var(--panel);border-radius:var(--r2);margin-top:10px;overflow:hidden}.ctx li+li{border-top:1px solid var(--line)}
+.ctx li>*{display:flex;align-items:center;gap:14px;min-height:56px;padding:0 18px;width:100%;font-weight:600;font-size:16px;text-decoration:none}
+
+/* Laci dorong */
+.drawer{position:fixed;inset:0 auto 0 0;width:min(84vw,360px);background:#12150e;color:#eef4e2;color-scheme:dark;padding:calc(var(--top) + 22px) 20px calc(var(--bot) + 24px);overflow-y:auto;visibility:hidden;transition:visibility 0s var(--t2)}
+.menu .drawer{visibility:visible;transition:none}
+.menu .shell{transform:translateX(min(84vw,360px)) scale(.92);border-radius:34px}
+.cover{position:absolute;inset:0;z-index:40;display:none}.menu .cover{display:block}
+.drawer h1{font-size:24px;font-weight:800;line-height:1.1}.drawer h2{font-size:var(--f3);font-weight:700;margin:26px 0 8px}
+.drawer p{color:#b8c3a5}.drawer .btn{background:var(--lime);color:var(--on-lime);width:100%}
+.drawer .seg{background:#262d1e;margin-top:0}.drawer .seg button{color:#cfd6c2}.drawer .seg button[aria-pressed=true]{background:var(--lime);color:var(--on-lime)}
+.lgd li{padding:9px 0;border-bottom:1px solid #2e3723}.lgd .tier{font-weight:700;color:#eef4e2}.lgd p{font-size:14px}
+.toast{position:absolute;z-index:50;left:50%;top:calc(var(--top) + 66px);transform:translate(-50%,-14px);background:var(--hot);color:#151a10;font-weight:600;padding:11px 18px;border-radius:var(--rf);opacity:0;pointer-events:none;transition:opacity var(--t1),transform var(--t2) var(--ease);max-width:calc(100% - 32px);text-align:center;width:max-content}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(min-width:960px){
+.shell{display:grid;grid-template:100%/460px minmax(0,1fr)}#ctx{display:contents}.left{position:relative;inset:auto;border-right:1px solid var(--line)}
+.det,.det.on{position:relative;transform:none;visibility:visible;z-index:1;inset:auto}.det .dsc{padding-inline:max(32px,calc(50% - 340px))}.det .cta{padding-inline:max(32px,calc(50% - 340px))}
+.det .bk{visibility:hidden}.det:not(.on) .dsc,.det:not(.on) .cta,.det:not(.on) .bar{display:none}.det:not(.on) .ph0{display:grid;place-items:center;height:100%;color:var(--mute)}
+.row .open:hover{background:color-mix(in srgb,var(--lime) 12%,var(--panel))}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:1ms!important}}
 </style>
 </head>
 <body>
-
-<style>
-.app{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);min-height:100%}
-@media(min-width:960px){.app{grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:28px;padding:24px}}
-.home{padding:calc(18px + env(safe-area-inset-top)) 18px 40px}
-.hello{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.hello h1{font-size:30px;font-weight:800;line-height:1.05;letter-spacing:-.02em}
-.hello p{color:var(--mute);font-size:14px;margin-top:4px}
-.clock{flex:none;background:var(--blk);color:#fff;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
-.today{margin-top:18px;background:var(--blk);color:#fff;border-radius:26px;padding:20px 20px 18px;position:relative;overflow:hidden}
-.today .big{font-size:56px;font-weight:800;line-height:1;color:var(--lime)}
-.today .lbl{font-size:15px;color:#d6dccb;margin-top:6px}
-.today .knob{position:absolute;right:18px;top:18px;display:flex;gap:6px}
-.today .knob i{width:12px;height:12px;border-radius:50%;background:var(--lime)}
-.today .knob i+i{background:#3a4230}
-.tgl{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
-.tg{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #3d4533;background:transparent;color:#fff;font-weight:600;font-size:14px}
-.tg[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:#151a10}
-</style>
-<div class="app">
-<section class="home" aria-label="Daftar restoran">
-  <div class="hello">
-    <div><h1>Makan halal<br>di Jepang</h1><p>Tokyo, Gunung Fuji, dan Hokkaido</p></div>
-    <span class="clock" id="clock">–</span>
-  </div>
-  <div class="today">
-    <div class="knob" aria-hidden="true"><i></i><i></i></div>
-    <div class="big" id="openN">0</div>
-    <p class="lbl" id="openL">tempat buka sekarang (waktu Jepang)</p>
-    <div class="tgl">
-      <button class="tg" id="fOpen" type="button" aria-pressed="false">Buka sekarang</button>
-      <button class="tg" id="fCheap" type="button" aria-pressed="false">Hemat ≤ ¥1.500</button>
+<aside class="drawer" id="drawer" aria-label="Data dan pengaturan" inert></aside>
+<div class="shell" id="shell">
+  <main class="left" id="left">
+    <header class="bar" id="bar">
+      <button class="ib" id="mBtn" type="button" aria-label="Data dan pengaturan"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h16M4 16h10"/></svg></button>
+      <span class="mini" id="mini" aria-hidden="true"></span><span class="clock" id="clock"></span>
+    </header>
+    <div class="pager" id="pager">
+      <section class="page" id="p0" aria-label="Jelajah"></section>
+      <section class="page" id="p1" aria-label="Buka"></section>
+      <section class="page" id="p2" aria-label="Rencana"></section>
+      <section class="page" id="p3" aria-label="Salat"></section>
     </div>
-  </div>
-
-<style>
-.areas{display:flex;gap:10px;padding:20px 0 6px;margin:0 -18px;padding-inline:18px}
-.ar{flex:none;display:grid;justify-items:center;gap:6px;background:none;border:0;padding:0;width:74px}
-.ar b{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--panel);border:1.5px solid var(--line);font-weight:700;font-size:18px}
-.ar span{font-size:12px;line-height:1.2;text-align:center;color:var(--mute)}
-.ar[aria-pressed=true] b{background:var(--lime);border-color:var(--lime);color:#151a10}
-.ar[aria-pressed=true] span{color:var(--ink);font-weight:600}
-.sec{display:flex;justify-content:space-between;align-items:baseline;margin:20px 0 10px}
-.sec h2{font-size:20px;font-weight:700}
-.sec span{font-size:13px;color:var(--mute)}
-.list{display:grid;gap:12px}
-.rc{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;text-align:left;width:100%;background:var(--panel);border:1.5px solid var(--line);border-radius:22px;padding:12px 14px 12px 12px}
-.rc[aria-current=true]{border-color:var(--lime);box-shadow:0 0 0 2px var(--lime)}
-.rc .ill{width:76px;height:76px;border-radius:18px;background:var(--lime-2);display:grid;place-items:center}
-.rc .ill svg{width:62px;height:62px}
-.rc h3{font-size:16px;font-weight:700;line-height:1.25}
-.rc .sub{font-size:13px;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
-.pr{background:var(--blk);color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:3px 10px;font-variant-numeric:tabular-nums}
-.stt{font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:5px;color:var(--mute)}
-.stt::before{content:"";width:8px;height:8px;border-radius:50%;background:#b7bfa9}
-.stt.open{color:var(--ok)}.stt.open::before{background:var(--lime)}
-.stt.shut::before{background:var(--hot)}
-.find{display:flex;align-items:center;gap:10px;margin-top:14px;background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:0 14px}
-.find:focus-within{border-color:var(--lime)}
-.find svg{width:20px;height:20px;color:var(--mute);flex:none}
-.find input{flex:1;min-height:50px;border:0;background:none;color:inherit;font:inherit;font-size:16px;outline:0}
-.tiers{display:flex;gap:8px;margin:12px -18px 0;padding-inline:18px}
-.ti{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);font-weight:600;font-size:14px}
-.ti small{font-size:13px;font-weight:500;color:var(--mute);margin-left:4px}
-.ti[aria-pressed=true]{background:var(--blk);border-color:var(--blk);color:#fff}.ti[aria-pressed=true] small{color:#cfd6c2}
-.tdesc{font-size:13px;color:var(--mute);margin-top:8px;min-height:1.5em}
-.pray{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;background:var(--lime);color:#151a10;border-radius:18px;padding:12px 16px;text-decoration:none;font-size:14px}
-.pray b{display:block;font-size:15px}.pray span:last-child{flex:none;font-weight:700;text-decoration:underline}
-.gh{font-size:17px;font-weight:700;margin:14px 0 0}.gh small{font-size:13px;font-weight:400;color:var(--mute);margin-left:6px}
-.meta{font-size:13px;margin-top:4px;display:flex;flex-wrap:wrap;gap:2px 12px;color:var(--mute)}
-.meta b{font-weight:600}.h1 b{color:var(--ok)}.h4 b{color:light-dark(#b34310,#ff9a70)}.meta .st5{color:var(--ink);font-weight:600}
-.pop{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0 6px}.pop i{display:block;height:100%;background:var(--lime);border-radius:99px}
-.empty{padding:28px 4px;color:var(--mute)}
-.foot{margin-top:26px;font-size:13px;color:var(--mute)}
-</style>
-  <div class="pwa" id="pwa" hidden><p><b>Pasang di HP</b><span id="pwaT"></span></p><button type="button" id="pwaB">Pasang</button><button type="button" class="x" id="pwaX">Tutup</button></div>
-  <label class="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg><input id="q" type="search" placeholder="Cari, misalnya ayam" aria-label="Cari restoran" autocomplete="off"></label>
-  <div class="areas scroll" id="areas" role="group" aria-label="Pilih area"></div>
-  <div class="tiers scroll" id="tiers" role="group" aria-label="Status halal"></div>
-  <p class="tdesc" id="tdesc"></p>
-  <div id="pray"></div>
-  <div class="sec"><h2 id="secT">Semua area</h2><span id="secN"></span></div>
-  <div class="list" id="list"></div>
-  <p class="foot">Data dicek 22 Desember 2026. Status halal dan jam buka bisa berubah, jadi cek ulang sehari sebelumnya. Naritaya Asakusa dan Asahikawa Sanpei tidak dicantumkan karena tercatat tutup permanen. Rating dari Google lewat Halal Navi dan Halal Food Maps. Rupiah memakai kurs Rp114/¥.</p>
-</section>
-
-<style>
-.det{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;transform:translateX(100%);transition:transform .28s ease;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
-body.open .det{transform:none}
-@media(min-width:960px){.det{position:sticky;top:24px;transform:none;height:calc(100vh - 48px);border-radius:32px;background:var(--panel);border:1.5px solid var(--line);padding-bottom:0}}
-.dtop{display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) 18px 10px}
-.back{width:44px;height:44px;border-radius:50%;background:var(--blk);color:#fff;border:0;display:grid;place-items:center}
-.back svg{width:20px;height:20px}
-.dtop span{font-weight:600;font-size:15px}
-.hero{margin:6px 18px 0;background:var(--lime);border-radius:30px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px;align-items:center;color:#151a10}
-.hero h2{font-size:26px;font-weight:800;line-height:1.1}
-.hero p{font-size:14px;margin-top:6px}
-.hero svg{width:120px;height:120px}
-.ill-note{font-size:12px;color:var(--mute);margin:6px 22px 0}
-.halal{display:inline-block;margin-top:10px;background:#151a10;color:var(--lime);font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 18px 0}
-.tile{background:var(--blk);color:#fff;border-radius:20px;padding:14px 12px}
-.tile b{display:block;font-size:20px;font-weight:800;line-height:1.1;color:var(--lime);font-variant-numeric:tabular-nums}
-.tile span{display:block;font-size:12px;color:#cfd6c2;margin-top:6px;line-height:1.3}
-.tabs{display:flex;gap:6px;margin:20px 18px 0;background:var(--panel);border:1.5px solid var(--line);border-radius:999px;padding:5px}
-.tab{flex:1;min-height:44px;border:0;background:none;border-radius:999px;font-weight:600;font-size:14px;color:var(--mute)}
-.tab[aria-selected=true]{background:var(--blk);color:#fff}
-.pane{margin:16px 18px 0}
-.blk{background:var(--panel);border:1.5px solid var(--line);border-radius:22px;padding:16px}
-.blk+.blk{margin-top:12px}
-.blk h4{margin:0 0 8px;font-size:14px;color:var(--mute);font-weight:600}
-.blk p{font-size:15px}
-.pts{display:grid;gap:8px}
-.pts p{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px}
-.pts p::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--lime);margin-top:.45em}
-.hours{display:grid;gap:6px}
-.hours div{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:6px 0;border-bottom:1px dashed var(--line)}
-.hours div:last-child{border:0}
-.hours .now{font-weight:700}
-.hours .x{color:var(--hot)}
-.chart{display:flex;align-items:flex-end;gap:4px;height:120px;margin-top:6px}
-.chart i{flex:1;border-radius:6px 6px 3px 3px;background:var(--lime-2);position:relative}
-.chart i.l2{background:var(--lime)}
-.chart i.l3.pk{background:var(--blk)}
-.chart i.cur{outline:2.5px solid var(--hot);outline-offset:1px}
-.hrsx{display:flex;gap:4px;margin-top:6px}
-.hrsx span{flex:1;text-align:center;font-size:11px;color:var(--mute)}
-.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mute);margin-top:10px}
-.lg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
-.menu div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
-.menu div:last-child{border:0}
-.menu b{font-variant-numeric:tabular-nums;white-space:nowrap}
-.cta{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,transparent);display:none;gap:10px}
-body.open .cta{display:flex}
-@media(min-width:960px){.cta{position:sticky;bottom:0;display:flex;background:linear-gradient(to top,var(--panel) 75%,transparent);padding:16px 18px 18px}body:not(.open) .cta{display:none}}
-.go{flex:1;min-height:56px;border-radius:18px;background:var(--blk);color:#fff;font-weight:700;font-size:17px;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:10px}
-.go svg{width:22px;height:22px;color:var(--lime)}
-.ph{flex:none;min-height:56px;padding:0 16px;border-radius:18px;background:var(--lime);color:#151a10;font-weight:700;font-size:15px;text-decoration:none;display:flex;align-items:center}
-.cp{margin-top:10px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:none;font-weight:600;font-size:14px}
-.placeholder{display:none}
-@media(min-width:960px){.placeholder{display:grid;place-items:center;height:100%;color:var(--mute);text-align:center;padding:30px}body:not(.open) .dbody{display:none}body.open .placeholder{display:none}}
-</style>
-<div class="dwrap">
-<section class="det" id="det" aria-label="Detail restoran">
-  <div class="placeholder"><p>Pilih restoran di kiri untuk melihat detail, jam ramai, dan rute.</p></div>
-  <div class="dbody" id="dbody"></div>
-  <div class="cta" id="cta"></div>
-</section>
+    <div class="dock" id="dock">
+      <nav class="tabs" id="tabs" aria-label="Menu utama"><span class="ind" aria-hidden="true"></span>
+        <button type="button" aria-current="page"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path class="needle" d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span>Jelajah</span></button>
+        <button type="button"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path class="hand" d="M12 7v5l3 2"/></svg><span>Buka</span></button>
+        <button type="button"><svg class="ic" viewBox="0 0 24 24"><path class="flag" d="M7 4h10v16l-5-4-5 4z"/></svg><span>Rencana</span></button>
+        <button type="button"><svg class="ic" viewBox="0 0 24 24"><path class="moon" d="M19 14.5A8 8 0 1 1 10.5 5a6.5 6.5 0 0 0 8.500 9.500z"/></svg><span>Salat</span></button>
+      </nav>
+      <button class="fab" id="fab" type="button" aria-label="Cari dan saring"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg><span class="nb" id="nb" hidden></span></button>
+    </div>
+    <div class="scrim" id="scrim"></div>
+    <div class="grow" id="grow" role="dialog" aria-label="Cari dan saring" inert>
+      <div class="gb" id="gb"></div>
+      <div class="gf"><button class="btn lime" id="show" type="button"></button>
+        <div class="find"><label><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg><input id="q" type="search" enterkeyhint="search" placeholder="Cari ayam, ramen, Ueno" aria-label="Cari restoran" autocomplete="off"></label><button class="x" id="gx" type="button" aria-label="Tutup pencarian"><svg class="ic" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div>
+    </div>
+  </main>
+  <section class="det" id="det" aria-label="Detail restoran" inert>
+    <header class="bar" id="dbar"><button class="ib bk" id="bk" type="button" aria-label="Kembali"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="mini" id="dmini" aria-hidden="true"></span><span class="clock" id="dst"></span></header>
+    <div class="dsc" id="dsc"></div><div class="cta" id="cta"></div>
+    <p class="ph0">Pilih restoran untuk melihat detail dan rute.</p>
+  </section>
+  <div id="ctx"></div>
+  <div class="cover" id="cover"></div>
+  <div class="toast" id="toast" role="status"></div>
 </div>
-</div>
-
 <script>
 {
-const AREAS=[["all","Semua","★"],["shinjuku","Shinjuku","S"],["okubo","Shin-Okubo","O"],["ueno","Ueno","U"],["asakusa","Asakusa","A"],["fuji","Mt. Fuji","F"],["sapporo","Sapporo","S"],["furano","Biei Furano","B"],["otaru","Otaru","O"],["asahikawa","Asahikawa","A"],["chitose","Chitose","C"]];
-const SUB={shinjuku:"Sekitar St. Shinjuku",okubo:"Islam Yokocho, 1 stasiun dari Shinjuku",ueno:"Okachimachi, Ameyoko",asakusa:"Sekitar Sensoji",fuji:"Danau Kawaguchiko",sapporo:"Susukino, Pasar Nijo",furano:"Kebun bunga dan salju",otaru:"Kota kanal",asahikawa:"Dekat Asahiyama Zoo",chitose:"Bandara New Chitose"};
-const W="0123456";
 const IC={
 chicken:'<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="98" rx="46" ry="8" fill="#151a10"/><path d="M34 84c-14-16-4-46 20-52 22-6 42 10 38 30-3 16-18 22-28 26-10 5-22 6-30-4z" fill="#ff9d2e"/><path d="M44 48c6-7 14-9 22-7" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M36 82 22 94" stroke="#f4efe1" stroke-width="10" stroke-linecap="round"/><circle cx="18" cy="92" r="7" fill="#f4efe1"/><circle cx="24" cy="99" r="7" fill="#f4efe1"/><circle cx="72" cy="62" r="4" fill="#c4611a"/><circle cx="58" cy="70" r="4" fill="#c4611a"/><circle cx="78" cy="48" r="3" fill="#c4611a"/></svg>',
 kebab:'<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M30 44c0-18 60-18 60 0L66 106c-2 6-10 6-12 0z" fill="#f0c86a"/><path d="M28 46c4-16 14-10 18-18 6 8 14-4 20 4 8-6 22 0 26 14-14 10-50 10-64 0z" fill="#ff7a45"/><path d="M34 42c4-6 8-2 12-8M58 38c4-6 8-2 12-8M76 44c4-4 6-2 10-6" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M38 58c14 6 30 6 44 0L66 106c-2 6-10 6-12 0z" fill="#151a10"/><path d="M48 76h26" stroke="#a9cf4c" stroke-width="5" stroke-linecap="round"/></svg>',
@@ -205,262 +244,290 @@ cafe:'<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M50 16c-6 8 6 10 0 
 grill:'<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M18 74c4-30 22-44 42-44s38 14 42 44z" fill="#151a10"/><path d="M30 64c10-4 18 2 26-2M62 56c10-2 16 4 24 0M40 50c8-2 14 2 20 0" stroke="#ff7a45" stroke-width="7" stroke-linecap="round"/><path d="M34 70c6 2 12-2 18 0" stroke="#a9cf4c" stroke-width="6" stroke-linecap="round"/><rect x="14" y="74" width="92" height="10" rx="5" fill="#a9cf4c"/><path d="M40 84v14M80 84v14" stroke="#151a10" stroke-width="6" stroke-linecap="round"/><path d="M60 14c8 6 0 10 6 16" stroke="#ff7a45" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
 hoto:'<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M48 28c-4 6 4 8 0 14M64 26c-4 6 4 8 0 14" stroke="#151a10" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="56" rx="44" ry="11" fill="#f0c86a"/><path d="M30 54c8-6 14 4 22-2s14 4 22-2" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M76 52l10-4 4 8-10 4z" fill="#ff7a45"/><circle cx="40" cy="58" r="5" fill="#a9cf4c"/><path d="M14 56h92v14c0 18-20 30-46 30S14 88 14 70z" fill="#151a10"/><path d="M6 64h10M104 64h10" stroke="#151a10" stroke-width="7" stroke-linecap="round"/></svg>'
 };
+let DATA=null,KOM=null;
+const TRIP={};
+const RAW="https://raw.githubusercontent.com/Einmorf/makan-halal/main/";
+const REG=[["tokyo","Tokyo"],["fuji","Gunung Fuji"],["hokkaido","Hokkaido"]];
+const AREAS=[["shinjuku","Shinjuku","tokyo","Sekitar St. Shinjuku"],["okubo","Shin-Okubo","tokyo","Islam Yokocho, 1 stasiun dari Shinjuku"],["ueno","Ueno","tokyo","Okachimachi, Ameyoko, Akihabara"],["asakusa","Asakusa","tokyo","Sekitar Sensoji"],["fuji","Kawaguchiko","fuji","Sekitar danau dan stasiun"],["sapporo","Sapporo","hokkaido","Susukino, Pasar Nijo"],["furano","Biei Furano","hokkaido","Kebun bunga dan salju"],["otaru","Otaru","hokkaido","Kota kanal"],["asahikawa","Asahikawa","hokkaido","Dekat Asahiyama Zoo"],["chitose","Chitose","hokkaido","Bandara New Chitose"]];
+const A=k=>AREAS.find(a=>a[0]===k);
 const TAG={1:"Bersertifikat",2:"Halal tanpa sertifikat",3:"Ada menu halal",4:"Tanya dulu"};
-const TAGD={1:"Ada sertifikat halal resmi untuk restorannya.",2:"Pemilik atau direktori halal menyatakan halal, tetapi belum ada sertifikat yang bisa dicek.",3:"Tidak semua menunya halal. Bilang bahwa kamu memesan menu halal.",4:"Status halalnya belum bisa dipastikan. Tanya staf sebelum memesan."};
-const G="https://www.gotokyo.org/book/wp-content/uploads/2026/03/AO2_2603_muslim_low_EN.pdf",NS="https://www.halal-navi.com/blog/en/halal-food-shibuya-shinjuku-2026-area-guide/",NA="https://www.halal-navi.com/blog/en/halal-food-asakusa-ueno-2026-area-guide/",NH="https://www.halal-navi.com/blog/en/halal-food-sapporo-hokkaido-2026-area-guide/",FM="https://www.halalfoodmaps.com/articles/destinations/tokyo-halal-food-guide-2026",FS="https://www.halalfoodmaps.com/area/shinjuku?lang=en",HG="https://halalgourmet.jp/blog/en/2026/10/09/halal-friendly-food-in-hokkaido/",HT="https://hokkaido-tour.com/muslim-friendly-travel/halal-restaurants-in-hokkaido/",TJ="https://tanyajepun.com/halal-food-kawaguchiko-mt-fuji/";
-const PG="Masuk panduan muslim resmi Tokyo 2026–2027. Rincian halalnya tanyakan ke staf.";
-/* t: 1 bersertifikat, 2 halal tanpa sertifikat yang bisa dicek, 3 ada menu halal, 4 tanya dulu. b: dasar status. g: [rating, jumlah ulasan Google]. al: 1 = alkohol disajikan */
-const R=[
-/* SHINJUKU */
-{id:"stj",a:"shinjuku",ic:"ramen",n:"Shinjuku-Tei Shinjuku",w:"Ramen wagyu A5 dan ayam",t:1,b:"Bersertifikat halal (JMA, menurut Real Japan Guide).",g:[4.8,11641],p:[3500,4000],h:[[W,"12:00-21:00"]],j:"2 mnt dari St. Shinjuku-sanchome",i:["Ada ruang salat dan arah kiblat"],m:[],q:"Halal Wagyu Ramen Shinjuku-Tei, 3-11-6 Shinjuku, Shinjuku City, Tokyo",ad:"Ecre Shinjuku B103, 3-11-6 Shinjuku, Tokyo",s:"https://real-japan-guide.com/halal-ramen-tokyo-2026/"},
-{id:"hmc",a:"shinjuku",ic:"chicken",n:"Halal Master Chicken",w:"Ayam goreng di Takadanobaba",t:1,b:"Ada di daftar restoran bersertifikat Japan Halal Foundation.",p:[1000,1000],h:[[W,"11:00-25:30"]],j:"Dekat St. Takadanobaba (JR), 2 stasiun dari Shinjuku",i:["Buka sampai lewat tengah malam, 365 hari"],m:[],q:"Halal Master Chicken, 4-13-10 Takadanobaba, Shinjuku City, Tokyo",ad:"KAWAI Bldg. 1F, 4-13-10 Takadanobaba, Shinjuku, Tokyo",s:NS},
-{id:"hns",a:"shinjuku",ic:"ramen",n:"Honolu Shinjuku-gyoemmae",w:"Ramen halal dekat Shinjuku Gyoen",t:1,b:"Situsnya menyebut bersertifikat sejak 2020, lembaganya tidak ditulis. Minta lihat sertifikat cabang ini.",g:[4.7,1535],p:[1500,1500],h:[[W,"11:30-15:00","17:00-21:00"]],j:"Dekat St. Shinjuku-gyoemmae",i:["Pesanan terakhir 14:30 dan 20:30","Tidak menyajikan alkohol"],m:[],q:"Ramen Honolu, 1-31-3 Shinjuku, Shinjuku City, Tokyo",ad:"Daia Palace B1, 1-31-3 Shinjuku, Tokyo",s:G},
-{id:"kh",a:"shinjuku",ic:"curry",n:"Khana",w:"Kari India utara, buka sampai dini hari",t:2,b:"Restoran menyatakan hanya memakai bahan halal.",g:[4.4,641],p:null,h:[[W,"11:00-26:30"]],j:"Nishi-Shinjuku 6-chome",i:["Pilihan aman kalau lapar tengah malam"],m:[],q:"Khana Indian Restaurant Nishi-Shinjuku Tokyo",ad:"Nishi-Shinjuku 6-chome, Shinjuku, Tokyo",s:"https://halalgourmet.jp/blog/en/2026/11/10/halal-friendly-food-in-shinjuku-and-shibuya/"},
-{id:"srt",a:"shinjuku",ic:"grill",n:"Silkroad Tarim",w:"Masakan Uyghur: sate domba dan mi",t:2,al:1,b:"Restoran menyebut masakan Uyghur-nya halal, tanpa lembaga sertifikasi.",p:[1000,1000],h:[["2345","17:00-23:00"],["06","12:00-15:00","17:00-23:00"]],j:"Dekat St. Hatsudai",i:["Tutup Senin"],m:[],q:"Silkroad Tarim Uyghur Restaurant, 3-15-8 Nishi-Shinjuku, Tokyo",ad:"3-15-8 Nishi-Shinjuku, Shinjuku, Tokyo",s:G},
-{id:"gt",a:"shinjuku",ic:"grill",n:"Genki Taisho Wagyu",w:"Yakiniku dan ramen wagyu di Kabukicho",t:2,b:"Restoran menyatakan daging sapinya wagyu halal, tanpa lembaga sertifikasi.",g:[4.9,1586],p:[1900,3300],h:[[W,"11:00-23:00"]],j:"Jalan kaki dari St. Shinjuku",i:["Pesanan terakhir 22:45","Buka 365 hari"],m:[],q:"Genki Taisho Wagyu Halal, 2-9-3 Kabukicho, Shinjuku City, Tokyo",ad:"Sankei 59 Bldg., 2-9-3 Kabukicho, Tokyo",s:G},
-{id:"gms",a:"shinjuku",ic:"grill",n:"Gyumon Shinjuku",w:"Yakiniku wagyu halal",t:2,b:"Pengelola menyatakan sepenuhnya bersertifikat halal, tetapi lembaganya tidak disebut.",p:null,h:null,j:"Dekat St. Shinjuku",i:["Tidak ada ruang salat","Grup Gyumon punya beberapa restoran halal"],m:[],q:"Gyumon Shinjuku, 3-34-11 Shinjuku, Tokyo",ad:"Lantai 9, 3-34-11 Shinjuku, Tokyo",s:NS},
-{id:"smk",a:"shinjuku",ic:"curry",n:"Samarkand Terrace",w:"Masakan Uzbekistan",t:2,b:"Situsnya menyatakan 100% halal, tanpa lembaga sertifikasi.",p:null,h:null,j:"Dekat St. Takadanobaba",i:["Bebas alkohol"],m:[],q:"Samarkand Terrace, 3-5-5 Takadanobaba, Tokyo",ad:"3-5-5 Takadanobaba, Shinjuku, Tokyo",s:NS},
-{id:"smn",a:"shinjuku",ic:"ramen",n:"Sensei Menkan",w:"Mi halal gaya muslim Tiongkok",t:2,b:"Instagram-nya menyebut kedai mi muslim halal, tanpa lembaga sertifikasi.",p:null,h:null,j:"Dekat St. Takadanobaba",i:["Tidak menyajikan minuman beralkohol"],m:[],q:"Sensei Menkan, 3-12-7 Takadanobaba, Tokyo",ad:"3-12-7 Takadanobaba, Shinjuku, Tokyo",s:NS},
-{id:"mk",a:"shinjuku",ic:"ramen",n:"Menya Kaijin",w:"Ramen, dekat St. Shinjuku",t:3,b:PG,p:[1000,1170],h:[["12345","11:00-15:00","16:30-22:30"],["06","11:00-22:30"]],j:"Dekat St. Shinjuku",i:["Pesanan terakhir 22:00","Tanyakan menu untuk muslim sebelum memesan"],m:[],q:"Menya Kaijin Shinjuku, 3-35-7 Shinjuku, Tokyo",ad:"Sanraku Bldg. 2F, 3-35-7 Shinjuku, Tokyo",s:G},
-{id:"kye",a:"shinjuku",ic:"kebab",n:"Kebab ye",w:"Kebab Turki",t:3,b:PG,p:[1100,2000],h:[["01346","12:00-21:00"],["5","14:00-21:00"]],j:"Dekat St. Shinjuku-sanchome",i:["Tutup Selasa","Jumat baru buka 14:00"],m:[],q:"Kebab ye, 3-6-7 Shinjuku, Tokyo",ad:"3-6-7 Shinjuku, Tokyo",s:G},
-{id:"ghs",a:"shinjuku",ic:"grill",n:"Grill Hunter Shinjuku",w:"Set daging panggang",t:3,b:PG,g:[3.7,544],p:[1200,2000],h:[[W,"11:00-23:00"]],j:"Dekat St. Shinjuku",i:["Pesanan terakhir 22:30"],m:[],q:"Grill Hunter Shinjuku, 3-34-4 Shinjuku, Tokyo",ad:"84th Tokyo Bldg. B1, 3-34-4 Shinjuku, Tokyo",s:G},
-{id:"usk",a:"shinjuku",ic:"kebab",n:"Uskudar",w:"Masakan Turki",t:3,al:1,b:"Restoran menyatakan memakai daging halal, tanpa lembaga sertifikasi.",g:[3.9,434],p:null,h:[[W,"11:00-23:00"]],j:"Dekat St. Shinjuku",i:["Tanyakan menu mana yang halal"],m:[],q:"Uskudar Turkish, 3-35-1 Shinjuku, Tokyo",ad:"3-35-1 Shinjuku, Tokyo",s:NS},
-{id:"thl",a:"shinjuku",ic:"curry",n:"Thaliya",w:"Kari India",t:3,al:1,b:"Memakai ayam dan domba bersertifikat halal, tanpa babi. Restoran sendiri bilang belum bisa menyebut diri sepenuhnya halal.",p:null,h:null,j:"Nishi-Shinjuku 7-chome",i:["Masakannya tidak memakai alkohol"],m:[],q:"Thaliya Nishi-Shinjuku Tokyo",ad:"Nishi-Shinjuku 7-chome, Tokyo",s:NS},
-{id:"abe",a:"shinjuku",ic:"kebab",n:"Abu Essam",w:"Masakan Timur Tengah di Kagurazaka",t:3,b:PG,p:[1100,1100],h:[["013456","11:00-21:00"]],j:"Dekat St. Kagurazaka",i:["Tutup Selasa"],m:[],q:"Abu Essam, 111-1 Yaraicho, Shinjuku City, Tokyo",ad:"Y's Kagurazaka 101, 111-1 Yaraicho, Tokyo",s:G},
-{id:"gyg",a:"shinjuku",ic:"ramen",n:"Gyugen",w:"Ramen wagyu di Kabukicho",t:4,b:"Halal Food Maps menulis bersertifikat, tetapi Halal Navi tidak bisa mengonfirmasinya.",g:[4.8,84],p:null,h:[[W,"11:00-22:00"]],j:"Satu gedung dengan Genki Taisho",i:["Minta lihat sertifikatnya"],m:[],q:"Halal Wagyu Ramen Gyugen Kabukicho Tokyo",ad:"2-9-3 Kabukicho, Tokyo",s:FS},
-{id:"hrs",a:"shinjuku",ic:"ramen",n:"Halal Ramen Shinjuku",w:"Ramen halal dekat Yotsuya",t:4,b:"Baru diketahui dari namanya. Belum ada pernyataan resmi yang bisa saya cek.",p:[1000,3000],h:[["012456","11:30-15:00","17:00-22:00"]],j:"4 mnt dari St. Yotsuya",i:["Tutup Rabu","Bisa reservasi"],m:[],q:"Halal Ramen Shinjuku, 1-23 Yotsuya, Shinjuku City, Tokyo",ad:"Ueno Bldg B1F, 1-23 Yotsuya, Tokyo",s:"https://tabelog.com/en/tokyo/A1309/A130902/13289313"},
-{id:"skc",a:"shinjuku",ic:"kebab",n:"Saray Kebab Cafe",w:"Kebab, buka 24 jam",t:4,b:"Ditandai \"halal friendly\" di Halal Food Maps, dasarnya tidak dijelaskan.",g:[4.6,660],p:null,h:[[W,"00:00-24:00"]],j:"Shinjuku",i:["Cocok untuk makan sangat malam atau sangat pagi"],m:[],q:"Saray Kebab Cafe Shinjuku Tokyo",ad:"Shinjuku, Tokyo",s:FS},
-{id:"nwb",a:"shinjuku",ic:"curry",n:"Nawab",w:"Kari dan biryani Pakistan",t:4,b:"Ditandai \"halal friendly\" di Halal Food Maps, dasarnya tidak dijelaskan.",g:[4.2,348],p:null,h:[[W,"11:00-15:00","17:00-22:30"]],j:"Shinjuku",i:[],m:[],q:"Pakistani Dining Cafe Nawab Shinjuku Tokyo",ad:"Shinjuku, Tokyo",s:FS},
-{id:"tmn",a:"shinjuku",ic:"curry",n:"Tamanna Biriyani",w:"Biryani",t:4,b:"Ditandai \"muslim friendly\" di Halal Food Maps, dasarnya tidak dijelaskan.",g:[4.2,540],p:null,h:[["12345","11:00-23:00"],["06","11:00-15:00","17:00-23:00"]],j:"Shinjuku",i:[],m:[],q:"Tamanna Biriyani Shinjuku Tokyo",ad:"Shinjuku, Tokyo",s:FS},
-/* SHIN-OKUBO */
-{id:"xwy",a:"okubo",ic:"hoto",n:"Xiao Wei Yang Salam Halal",w:"Hot pot domba muslim Tiongkok",t:1,b:"Ada di daftar Nippon Asia Halal Association.",g:[4.7,736],p:[2000,3000],pe:1,h:[["12345","11:30-15:00","17:00-23:00"],["06","11:30-23:00"]],j:"Dekat St. Shin-Okubo",i:["Enak untuk makan ramai-ramai saat dingin"],m:[],q:"Xiao Wei Yang Salam Halal, 2-17-3 Hyakunincho, Shinjuku City, Tokyo",ad:"2-17-3 Hyakunincho, Shinjuku, Tokyo",s:NS},
-{id:"mb",a:"okubo",ic:"ramen",n:"MB Halal Wagyu Ramen",w:"Ramen wagyu, nasi goreng, rendang",t:2,b:"Semua kokinya muslim dan tanpa alkohol, menurut Japan Halal Guide.",g:[4.8,856],p:[1500,2000],h:[[W,"11:00-22:00"]],j:"1 mnt dari St. Okubo",i:["Pesanan terakhir 21:30","Ada ruang salat","Ada menu Indonesia"],m:[],q:"MB Halal Wagyu Ramen Okubo Shinjuku Tokyo",ad:"Okubo, Shinjuku, Tokyo",s:"https://japanhalalguide.jp/"},
-{id:"bb",a:"okubo",ic:"curry",n:"Bintang Bali",w:"Masakan Indonesia",t:2,b:"Memakai daging dan bumbu halal dengan dapur halal khusus, menurut Halal Gourmet Japan. Tidak ada sertifikat.",p:null,h:null,j:"Dekat St. Shin-Okubo, lantai 3",i:["Ada ruang salat","Sumber berbeda soal alkohol: ada yang menulis disajikan, ada yang tidak"],m:[],q:"Bintang Bali, 2-27-3 Hyakunincho, Shinjuku City, Tokyo",ad:"2-27-3 Hyakunincho, Shinjuku, Tokyo",s:"https://halalgourmet.jp/blog/en/2026/11/10/halal-friendly-food-in-shinjuku-and-shibuya/"},
-{id:"nsc",a:"okubo",ic:"chicken",n:"Nasco",w:"Kebab dan ayam panggang bungkus",t:2,b:"Toko menyatakan semua produknya bersertifikat halal.",p:[500,800],pe:1,h:null,j:"Islam Yokocho, dekat St. Shin-Okubo",i:["Kisaran harga adalah harga umum jajanan di Islam Yokocho","Siapkan uang tunai"],m:[],q:"Nasco Halal Food, 2-10-8 Hyakunincho, Shinjuku City, Tokyo",ad:"2-10-8 Hyakunincho, Shinjuku, Tokyo",s:NS},
-{id:"sdq",a:"okubo",ic:"kebab",n:"Siddique National Mart",w:"Kebab, camilan, dan toko bahan halal",t:2,b:"Makanan siap santapnya 100% halal dan tanpa alkohol, menurut Japan Halal Guide.",g:[4.7,880],p:null,h:[[W,"11:00-23:00"]],j:"5 mnt dari St. Shin-Okubo",i:["Bisa sekalian beli bekal untuk perjalanan"],m:[],q:"Siddique National Mart Shin-Okubo, 2-9-15 Hyakunincho, Tokyo",ad:"2-9-15 Hyakunincho, Shinjuku, Tokyo",s:"https://japanhalalguide.jp/"},
-{id:"srs",a:"okubo",ic:"curry",n:"Sarsina Halal",w:"Masakan rumahan Bangladesh",t:2,b:"Menyebut diri halal di akun resminya. Halal Food Maps menulis bersertifikat tanpa nama lembaga.",g:[4.5,216],p:null,h:[[W,"11:00-22:30"]],j:"Islam Yokocho, Shin-Okubo",i:["Menu berganti tiap hari","Tanpa alkohol"],m:[],q:"Sarsina Halal Foods Shin-Okubo Tokyo",ad:"Hyakunincho, Shinjuku, Tokyo",s:FS},
-{id:"sbh",a:"okubo",ic:"curry",n:"Sabiha Halal Restaurant",w:"Biryani dan kari Bangladesh",t:4,b:"Japan Halal Guide menulis dapurnya sepenuhnya halal, tetapi Halal Navi belum menemukan pernyataan resminya.",g:[3.8,110],p:null,h:[[W,"11:30-22:00"]],j:"Dekat St. Shin-Okubo",i:[],m:[],q:"Sabiha Halal Restaurant, 2-20-23 Hyakunincho, Tokyo",ad:"2-20-23 Hyakunincho, Shinjuku, Tokyo",s:NS},
-{id:"sry",a:"okubo",ic:"kebab",n:"Saray Turkish & Uzbek",w:"Masakan Turki dan Uzbekistan",t:4,b:"Baru diketahui dari namanya, belum ada pernyataan resmi.",p:null,h:null,j:"Dekat St. Okubo",i:[],m:[],q:"Saray Turkish Uzbek Restaurant, 1-24-10 Hyakunincho, Tokyo",ad:"1-24-10 Hyakunincho, Shinjuku, Tokyo",s:NS},
-/* UENO */
-{id:"ay",a:"ueno",ic:"chicken",n:"Ayam-YA",w:"Ramen kaldu ayam dan karaage",t:1,b:"Bersertifikat JHF dan MHC, menurut Real Japan Guide.",p:[950,1400],h:[[W,"11:30-14:30","17:00-21:30"]],j:"4–5 mnt dari St. Shin-Okachimachi",i:["Nama \"ya\" artinya toko, jadi \"toko ayam\"","Ada ruang salat","Jam dari Instagram resminya"],m:[],q:"Ayam-YA Halal Ramen, 3-10-3 Motoasakusa, Taito City, Tokyo",ad:"3-10-3 Motoasakusa, Taito, Tokyo",s:"https://www.instagram.com/ayamyaokachimachi/"},
-{id:"cmn",a:"ueno",ic:"chicken",n:"Chicken Man Ameyoko",w:"Ayam di pasar Ameyoko",t:1,b:"Bersertifikat Japan Halal Foundation.",g:[4.6,326],p:null,h:null,j:"Ameyoko Center Building, dekat St. Ueno",i:["Satu gedung dengan Oskar Kebab"],m:[],q:"Chicken Man Ameyoko Center Building Ueno Tokyo",ad:"Ameyoko Center Bldg., Ueno, Tokyo",s:NA},
-{id:"osk",a:"ueno",ic:"kebab",n:"Oskar Kebab",w:"Kebab di pasar Ameyoko",t:1,b:"Bersertifikat Japan Halal Foundation.",g:[4.4,901],p:null,h:null,j:"Ameyoko Center Building, dekat St. Ueno",i:["Gampang dimakan sambil belanja di Ameyoko"],m:[],q:"Oskar Kebab Ameyoko Ueno Tokyo",ad:"Ameyoko Center Bldg., Ueno, Tokyo",s:NA},
-{id:"stu",a:"ueno",ic:"ramen",n:"Shinjuku-Tei Ueno Park",w:"Ramen wagyu dekat Taman Ueno",t:1,b:"Jaringan Shinjuku-Tei, tercatat bersertifikat halal.",p:[3500,4000],h:[[W,"12:00-21:00"]],j:"1 mnt dari St. Yushima",i:["Ada ruang salat"],m:[],q:"Halal Wagyu Ramen Shinjuku-Tei Ueno Park, 3-45-10 Yushima, Bunkyo City, Tokyo",ad:"3-45-10 Yushima, Bunkyo, Tokyo",s:FM},
-{id:"njr",a:"ueno",ic:"ramen",n:"Halal Wagyu Ramen Ninja",w:"Ramen wagyu, buka sampai subuh",t:1,b:"Bersertifikat Japan Halal Foundation.",g:[4.8,2100],p:null,h:[[W,"10:00-29:00"]],j:"Dekat St. Ueno",i:["Buka 10:00 sampai 05:00"],m:[],q:"Ueno Halal Wagyu Ramen Ninja, 6-5-7 Ueno, Taito City, Tokyo",ad:"JUN Building, 6-5-7 Ueno, Tokyo",s:NA},
-{id:"vhs",a:"ueno",ic:"curry",n:"Vege Herb Saga",w:"Kari India vegetarian penuh",t:1,b:"Ada di daftar Japan Halal Foundation.",g:[4.2,715],p:null,h:[[W,"11:15-15:00","17:15-23:00"]],j:"Dekat St. Naka-Okachimachi, basement",i:["Tanpa daging dan tanpa alkohol"],m:[],q:"Vege Herb Saga, 5-22-1 Ueno, Taito City, Tokyo",ad:"5-22-1 Ueno, Tokyo",s:NA},
-{id:"hsk",a:"ueno",ic:"don",n:"Halal Sakura",w:"Restoran halal di Negishi",t:1,b:"Bersertifikat Nippon Asia Halal Association.",g:[4.5,737],p:null,h:null,j:"Antara St. Ueno dan St. Uguisudani",i:["Ada ruang salat"],m:[],q:"Halal Sakura Negishi Taito Tokyo",ad:"Negishi, Taito, Tokyo",s:NA},
-{id:"tb",a:"ueno",ic:"ramen",n:"Halal Ramen Toribushi",w:"Ramen ayam, tsukemen, karaage, gyoza",t:2,b:"Tercatat bersertifikat di Halal Food Maps, tetapi lembaganya tidak disebut.",p:[1130,1380],h:[[W,"11:00-23:00"]],j:"2 mnt dari St. Okachimachi",i:["Ada karaage, sayap ayam, dan rice bowl halal","Dekat Masjid Assalaam"],m:[],q:"Halal Ramen Toribushi, 6-1-6 Ueno, Taito City, Tokyo",ad:"6-1-6 Ueno, Taito, Tokyo",s:"https://tokyo-tour.com/blog/halal-ramen-tokyo"},
-{id:"sqr",a:"ueno",ic:"ramen",n:"Sankyu Halal Ramen Ueno",w:"Ramen dan masakan Jepang",t:2,b:"Tercatat bersertifikat di Halal Food Maps, tetapi lembaganya tidak disebut.",p:[1500,1500],h:[[W,"12:00-15:00","17:00-21:00"]],j:"Dekat St. Okachimachi",i:["Buka 365 hari"],m:[],q:"Sankyu Halal Ramen, 1-2-9 Ueno, Taito City, Tokyo",ad:"Hara Bldg. 1F, 1-2-9 Ueno, Tokyo",s:G},
-{id:"pgm",a:"ueno",ic:"grill",n:"Panga Yakiniku, toko utama",w:"Yakiniku wagyu, siang lebih hemat",t:2,b:"Tercatat bersertifikat, tetapi lembaga untuk cabang ini tidak disebut.",p:[1500,6000],h:[["123456","11:30-14:30","17:00-22:30"],["0","17:00-22:30"]],j:"Dekat St. Okachimachi",i:["Makan siang ±¥1.500, malam ±¥6.000","Minggu hanya malam"],m:[["Makan siang","±1.500"],["Makan malam","±6.000"]],q:"Wagyu Yakiniku Panga, 3-27-9 Taito, Taito City, Tokyo",ad:"3-27-9 Taito, Tokyo",s:G},
-{id:"gyu",a:"ueno",ic:"grill",n:"Gyumon Ueno",w:"Wagyu halal",t:2,b:"Pengelola menyatakan halal, lembaga sertifikasi tidak disebut.",g:[4.8,4112],p:null,h:null,j:"Dekat St. Ueno",i:["Buka mulai 12:00, jam tutup belum pasti"],m:[],q:"Gyumon Ueno, 2-18-1 Higashiueno, Taito City, Tokyo",ad:"2F, 2-18-1 Higashiueno, Tokyo",s:NA},
-{id:"hru",a:"ueno",ic:"ramen",n:"Halal Ramen Ueno",w:"Ramen halal",t:2,b:"Tercatat bersertifikat, tetapi lembaganya tidak diketahui. Tanya di kasir.",g:[4.8,3308],p:null,h:[[W,"10:00-22:00"]],j:"Dekat St. Ueno",i:[],m:[],q:"Halal Ramen Ueno, 4-5-5 Taito, Taito City, Tokyo",ad:"4-5-5 Taito, Tokyo",s:NA},
-{id:"abb",a:"ueno",ic:"grill",n:"Alibaba Silk Road",w:"Masakan Uyghur",t:2,b:"Tercatat bersertifikat di Halal Food Maps, tetapi lembaganya tidak disebut.",p:null,h:[[W,"11:30-15:00","17:00-23:00"]],j:"Area Ueno–Akihabara",i:[],m:[],q:"Alibaba Silk Road Uyghur Cuisine Tokyo",ad:"Area Ueno–Akihabara, Tokyo",s:FM},
-{id:"hgj",a:"ueno",ic:"chicken",n:"Hangry Joe's Akihabara",w:"Burger ayam pedas",t:2,b:"Tercatat bersertifikat di Halal Food Maps, tetapi lembaganya tidak disebut.",p:null,h:[["23456","11:00-23:00"],["0","11:00-21:00"]],j:"Akihabara",i:["Senin tidak tercatat buka, cek dulu"],m:[],q:"Hangry Joe's Tokyo Akihabara",ad:"Akihabara, Tokyo",s:FM},
-{id:"nkn",a:"ueno",ic:"ramen",n:"Niko Niko Akihabara",w:"Ramen",t:2,b:"Tercatat bersertifikat di Halal Food Maps, tetapi lembaganya tidak disebut.",p:null,h:[[W,"11:30-15:00","17:30-22:00"]],j:"Akihabara",i:[],m:[],q:"Niko Niko Halal Ramen Akihabara Tokyo",ad:"Akihabara, Tokyo",s:FM},
-{id:"iws",a:"ueno",ic:"grill",n:"Iwasaki Wagyu Yakiniku",w:"Yakiniku, buka sampai subuh",t:3,b:"Memakai kata halal di namanya. "+PG,p:[1320,5500],h:[[W,"11:00-29:00"]],j:"Dekat St. Okachimachi",i:["Makan siang ±¥1.320, malam ±¥5.500","Pesanan terakhir 04:00"],m:[["Makan siang","±1.320"],["Makan malam","±5.500"]],q:"Halal Wagyu Yakiniku Iwasaki, 2-8-2 Ueno, Taito City, Tokyo",ad:"Keiwan Bldg., 2-8-2 Ueno, Tokyo",s:G},
-{id:"boo",a:"ueno",ic:"grill",n:"Yuusyokuya Boo",w:"Set daging panggang di 2k540",t:3,b:PG,g:[4.6,326],p:[1000,2500],h:[["12345","11:30-14:00","17:00-23:00"],["06","11:00-20:00"]],j:"Antara St. Okachimachi dan Akihabara",i:["Sebutkan bahwa kamu muslim saat memesan"],m:[],q:"Yuusyokuya Boo 2k540 AKI-OKA ARTISAN, 5-9-19 Ueno, Tokyo",ad:"2k540 AKI-OKA N-4, 5-9-19 Ueno, Tokyo",s:G},
-{id:"spj",a:"ueno",ic:"curry",n:"Cafeteria Spice Jaya",w:"Masakan Asia",t:3,b:PG,p:[1180,1180],h:[["03456","11:00-15:00","17:00-20:30"]],j:"Dekat St. Iriya",i:["Tutup Senin dan Selasa"],m:[],q:"Cafeteria Spice Jaya, 4-26-14 Matsugaya, Taito City, Tokyo",ad:"4-26-14 Matsugaya, Taito, Tokyo",s:G},
-{id:"sfr",a:"ueno",ic:"ramen",n:"Seafood Halal Ramen",w:"Ramen seafood di Akihabara",t:4,b:"Ditandai \"muslim friendly\" di Halal Food Maps, dasarnya tidak dijelaskan.",p:null,h:[[W,"11:00-16:00","17:00-21:00"]],j:"Akihabara",i:[],m:[],q:"Seafood Halal Ramen Akihabara Tokyo",ad:"Akihabara, Tokyo",s:FM},
-{id:"sul",a:"ueno",ic:"kebab",n:"Sultan Akihabara",w:"Masakan Turki",t:4,b:"Halal Navi tidak menemukan dasar halalnya.",g:[4.3,798],p:null,h:[[W,"11:30-22:00"]],j:"Antara Okachimachi dan Akihabara",i:[],m:[],q:"Sultan Akihabara, 5-5-8 Ueno, Tokyo",ad:"5-5-8 Ueno, Tokyo",s:NA},
-{id:"umr",a:"ueno",ic:"ramen",n:"Umair Halal Wagyu Ramen",w:"Ramen wagyu dekat Taman Ueno",t:4,b:"Halal Navi tidak menemukan sertifikat atau pernyataan halal. Tanya staf saat datang.",g:[5.0,483],p:null,h:[[W,"10:00-22:00"]],j:"Dekat St. Yushima",i:[],m:[],q:"Umair Halal Wagyu Ramen, 3-35-3 Yushima, Bunkyo City, Tokyo",ad:"3-35-3 Yushima, Bunkyo, Tokyo",s:NA},
-{id:"hlm",a:"ueno",ic:"kebab",n:"Halima Kebab Biryani",w:"Kebab dan biryani",t:4,al:1,b:"Ditulis halal di Google, tetapi tidak ada pernyataan dari restorannya.",g:[4.0,1380],p:null,h:null,j:"Dekat St. Ueno",i:["Tanya dulu sebelum memesan"],m:[],q:"Halima Kebab Biryani, 3-36-7 Higashi-Ueno, Tokyo",ad:"3-36-7 Higashi-Ueno, Tokyo",s:NA},
-/* ASAKUSA */
-{id:"hnp",a:"asakusa",ic:"ramen",n:"Honolu Premier Asakusa",w:"Ramen dan udon halal",t:1,b:"Bersertifikat Japan Islamic Culture Center (Masjid Otsuka), khusus cabang ini.",g:[4.8,2100],p:[1500,1500],h:[[W,"11:30-21:00"]],j:"Jalan kaki dari Sensoji",i:["Buka tanpa jeda siang"],m:[],q:"Halal Ramen Honolu Premier Asakusa, 3-18-9 Asakusa, Taito City, Tokyo",ad:"Le Monde Asakusa, 3-18-9 Asakusa, Tokyo",s:NA},
-{id:"kfa",a:"asakusa",ic:"kebab",n:"The Kebab Factory",w:"Kebab, dekat Kaminarimon",t:1,b:"Bersertifikat Nippon Asia Halal Association.",g:[4.1,509],p:null,h:null,j:"Tepat dekat Kaminarimon",i:["Ada ruang salat"],m:[],q:"The Kebab Factory Asakusa, 1-1-12 Asakusa, Taito City, Tokyo",ad:"1-1-12 Asakusa, Tokyo",s:NA},
-{id:"ssk",a:"asakusa",ic:"don",n:"Asakusa Sushi Ken",w:"Sushi dan tempura halal",t:1,b:"Tercatat bersertifikat Japan Halal Foundation di Have Halal Will Travel.",p:[2500,4500],h:[["12456","12:00-15:00","17:00-22:00"],["0","12:00-15:00","17:00-21:30"]],j:"Dekat St. Asakusa (TX)",i:["Tutup Rabu","Set makan siang tercatat mulai ¥1.100","Sebaiknya reservasi"],m:[["Set makan siang, mulai","±1.100"],["Rata-rata makan siang","±2.500"],["Rata-rata makan malam","±4.500"]],q:"Asakusa Sushi Ken, 2-11-4 Asakusa, Taito City, Tokyo",ad:"2-11-4 Asakusa, Tokyo",s:"https://www.havehalalwilltravel.com/halal-sushi-restaurants-tokyo"},
-{id:"pgs",a:"asakusa",ic:"hoto",n:"Panga Sukiyaki Asakusa",w:"Sukiyaki wagyu",t:1,b:"Bersertifikat Japan Halal Foundation, menurut situsnya.",g:[4.9,1392],p:[5000,7000],h:[["12345","16:30-22:30"],["06","12:00-22:00"]],j:"Dekat Kaminarimon, lantai 3",i:["Reservasi terpisah dari Panga Yakiniku"],m:[],q:"Wagyu Sukiyaki Panga Asakusa, 2-1-13 Kaminarimon, Taito City, Tokyo",ad:"3F, 2-1-13 Kaminarimon, Tokyo",s:NA},
-{id:"pga",a:"asakusa",ic:"grill",n:"Panga Yakiniku Asakusa",w:"Yakiniku wagyu premium",t:1,b:"Bersertifikat Japan Halal Foundation.",g:[4.9,2700],p:[10000,10000],h:[[W,"17:00-22:30"]],j:"Dekat Kaminarimon, lantai 4",i:["Hanya makan malam","Pesanan terakhir 21:30"],m:[],q:"Wagyu Yakiniku Panga Asakusa, 2-1-13 Kaminarimon, Taito City, Tokyo",ad:"4F, 2-1-13 Kaminarimon, Tokyo",s:NA},
-{id:"gya",a:"asakusa",ic:"ramen",n:"Gyumon Halal Ramen",w:"Ramen wagyu paling banyak diulas",t:2,b:"Pengelola menyatakan halal, lembaga sertifikasi tidak disebut.",g:[4.9,16488],p:null,h:[[W,"11:30-22:00"]],j:"Utara Sensoji",i:["Sangat ramai, datang di luar jam makan"],m:[],q:"Gyumon Halal Ramen Asakusa, 6-12-5 Asakusa, Taito City, Tokyo",ad:"6-12-5 Asakusa, Tokyo",s:NA},
-{id:"hhn",a:"asakusa",ic:"ramen",n:"Honolu Hanare",w:"Ramen halal, cabang kedua",t:2,b:"Sertifikat Honolu Premier tidak otomatis berlaku untuk cabang ini.",p:[1500,1500],h:[[W,"11:30-21:30"]],j:"Jalan kaki dari Sensoji",i:["Pesanan terakhir 20:30"],m:[],q:"Halal Ramen Honolu Premier Asakusa Hanare, 3-17-3 Asakusa, Tokyo",ad:"3-17-3 Asakusa, Tokyo",s:G},
-{id:"sq",a:"asakusa",ic:"ramen",n:"Sankyu Halal Asakusa",w:"Ramen dan masakan Jepang",t:2,b:"Memakai kata halal di namanya dan masuk panduan muslim resmi Tokyo. Lembaga sertifikasi tidak disebut.",p:[1500,1500],h:[[W,"11:30-20:30"]],j:"Nishi-Asakusa",i:["Buka 365 hari"],m:[],q:"Sankyu Halal Japanese Food, 2-25-7 Nishi-Asakusa, Taito City, Tokyo",ad:"Takahashi Bldg. 1F, 2-25-7 Nishi-Asakusa, Tokyo",s:G},
-{id:"sp",a:"asakusa",ic:"ramen",n:"Shunpudou",w:"Ramen wagyu dan beef cutlet",t:2,b:"Wagyu-nya bersertifikat halal. Lembaga untuk restorannya tidak disebut.",p:[2000,2000],h:[[W,"11:00-22:00"]],j:"2 mnt dari St. Asakusa (TX)",i:["Lantai 3"],m:[],q:"Halal Wagyu Ramen Shunpudou, 2-6-11 Asakusa, Taito City, Tokyo",ad:"Asakusa Heiwa Bldg. 3F, 2-6-11 Asakusa, Tokyo",s:"https://www.halalzilla.com/halal-food-tokyo/4763"},
-{id:"nya",a:"asakusa",ic:"grill",n:"Ninja Yakiniku",w:"Yakiniku wagyu Iga A5",t:2,b:"Dagingnya disebut bersertifikat halal, lembaganya tidak disebut.",g:[4.9,4200],p:[4000,7000],h:[[W,"11:00-23:00"]],j:"Dekat Kaminarimon, lantai 7",i:["Makan siang ±¥4.000, malam ±¥7.000"],m:[],q:"Ninja Yakiniku Halal Asakusa, 1-16-11 Asakusa, Taito City, Tokyo",ad:"The Room Asakusa 7F, 1-16-11 Asakusa, Tokyo",s:G},
-{id:"gku",a:"asakusa",ic:"hoto",n:"Sukiyaki Goku",w:"Sukiyaki wagyu",t:2,b:"Restoran menyatakan memakai bahan bersertifikat halal.",p:null,h:[[W,"10:00-22:00"]],j:"Jalan Kokusai-dori",i:[],m:[],q:"Wagyu Sukiyaki Goku Asakusa Kokusai-dori Tokyo",ad:"Kokusai-dori, Asakusa, Tokyo",s:FM},
-{id:"skb",a:"asakusa",ic:"kebab",n:"Saray Kebab Kaminarimon",w:"Kebab termurah di daftar ini",t:3,b:PG,p:[600,600],h:[[W,"11:00-24:00"]],j:"Dekat Kaminarimon",i:["Buka 365 hari sampai tengah malam"],m:[],q:"Saray Kebab Kaminarimon, 2-19-12 Kaminarimon, Taito City, Tokyo",ad:"2-19-12 Kaminarimon, Tokyo",s:G},
-{id:"sk",a:"asakusa",ic:"cafe",n:"Sekai Cafe",w:"Kafe dengan pilihan halal dan vegan",t:3,b:"Menu tanpa babi dan alkohol, dengan pilihan daging halal.",p:[1000,1500],pe:1,h:[["01234","10:30-20:00"],["56","10:30-22:00"]],j:"2 mnt dari Kaminarimon",i:["Pesanan makanan terakhir 1 jam sebelum tutup"],m:[],q:"Sekai Cafe Asakusa, 1-18-8 Asakusa, Taito City, Tokyo",ad:"1-18-8 Asakusa, Tokyo",s:"https://www.timeout.com/tokyo/restaurants/sekai-cafe"},
-{id:"skr",a:"asakusa",ic:"cafe",n:"Sakura Cafe Asakusa",w:"Kafe santai di Sakura Hostel",t:3,b:PG,p:[1000,1500],h:[[W,"12:00-21:00"]],j:"Dekat St. Tawaramachi",i:["Buka 365 hari"],m:[],q:"Sakura Cafe Asakusa, 2-24-2 Asakusa, Taito City, Tokyo",ad:"2-24-2 Asakusa, Tokyo",s:G},
-{id:"lux",a:"asakusa",ic:"cafe",n:"Luxe Burgers",w:"Burger",t:3,b:PG,p:[1500,2000],h:[[W,"11:00-21:00"]],j:"Dekat Kaminarimon, lantai 2",i:["Pesanan terakhir 20:30"],m:[],q:"Luxe Burgers & Sunny's Table Asakusa, 1-16-10 Asakusa, Tokyo",ad:"2F, 1-16-10 Asakusa, Tokyo",s:G},
-{id:"ysh",a:"asakusa",ic:"curry",n:"Yoshi's Passion",w:"Kari Jepang halal",t:3,b:"Memakai kata halal di namanya. "+PG,p:[3500,3500],h:[[W,"11:00-22:00"]],j:"Jalan kaki dari Sensoji",i:["Buka 365 hari"],m:[],q:"Halal Japanese Curry Yoshi's Passion, 3-22-1 Asakusa, Tokyo",ad:"3-22-1 Asakusa, Tokyo",s:G},
-{id:"tsk",a:"asakusa",ic:"don",n:"Tempura Asakusa Sakura",w:"Tempura set",t:3,b:PG,p:[3800,8800],h:[[W,"12:00-20:30"]],j:"Dekat Kaminarimon, lantai 7",i:["Pesanan terakhir 20:00"],m:[],q:"Tempura Asakusa Sakura, 2-18-16 Kaminarimon, Taito City, Tokyo",ad:"7F, 2-18-16 Kaminarimon, Tokyo",s:G},
-{id:"uos",a:"asakusa",ic:"don",n:"Uosho",w:"Set fugu dan gozen halal",t:3,b:"Hanya set tertentu yang bersertifikat JPH, bukan seluruh dapur.",g:[4.0,149],p:null,h:null,j:"Utara Sensoji",i:["Saat reservasi, pastikan set halal tersedia"],m:[],q:"Uosho, 5-10-2 Asakusa, Taito City, Tokyo",ad:"5-10-2 Asakusa, Tokyo",s:NA},
-{id:"hch",a:"asakusa",ic:"grill",n:"Hachisan Wagyu Steak",w:"Steak wagyu",t:4,b:"Ditandai \"muslim friendly\" di Halal Food Maps, dasarnya tidak dijelaskan.",p:null,h:[[W,"12:00-22:00"]],j:"Asakusa",i:[],m:[],q:"Asakusa Halal Wagyu Steak Hachisan Tokyo",ad:"Asakusa, Tokyo",s:FM},
-/* FUJI */
-{id:"idb",a:"fuji",ic:"don",n:"Idaten Bettei",w:"Wagyu sushi, ramen, tempura",t:1,b:"Bersertifikat halal. Tanpa babi, alkohol, dan mirin, alat masak khusus.",p:[2000,9000],h:[["023456","11:00-22:00"]],j:"4 mnt jalan kaki dari St. Kawaguchiko",i:["Tutup Senin","Ada ruang salat","Reservasi dulu lewat TableCheck","Pesanan satuan terakhir 21:00"],m:[["Mulai dari",2000],["Paket Nagomi",9000],["Paket Takumi",18000]],q:"Idaten Bettei, 3486-1 Funatsu, Fujikawaguchiko, Yamanashi",ad:"3486-1 Funatsu, Fujikawaguchiko",s:TJ},
-{id:"mjd",a:"fuji",ic:"kebab",n:"Resto Masjid Kawaguchiko",w:"Kebab rice di dalam masjid",t:2,b:"Restoran halal di dalam Fuji Kawaguchiko Masjid.",p:[1000,1000],pe:1,h:null,j:"Fuji Kawaguchiko Masjid",i:["Sekalian salat","Porsinya besar menurut pengunjung"],m:[["Kebab rice","±1.000"]],q:"Fuji Kawaguchiko Masjid, 6713-17 Funatsu, Fujikawaguchiko, Yamanashi",ad:"6713-17 Funatsu, Fujikawaguchiko",s:"https://www.tiktok.com/discover/halal-food-at-kawaguchiko"},
-{id:"al",a:"fuji",ic:"curry",n:"Alladin Indo Restaurant",w:"Kari India, naan, thali",t:2,b:"Pemilik muslim dan semua menu halal, tanpa sertifikat yang bisa dicek.",p:[1000,2000],h:[[W,"11:00-21:00"]],j:"±1,2 km dari St. Kawaguchiko",i:["Hanya tunai","Meja luar menghadap danau"],m:[["Maharaja set",1900],["Samosa set",2500],["Alladin set",3500]],q:"Alladin Indo Restaurant, 288-1 Funatsu, Fujikawaguchiko, Yamanashi",ad:"288-1 Funatsu, Fujikawaguchiko",s:"https://byfood.com/restaurant/alladin-indo-restaurant-1578"},
-{id:"ttf",a:"fuji",ic:"hoto",n:"T&T Fujiyama",w:"Hoto dengan bahan halal",t:2,b:"Hoto-nya dibuat dengan bahan halal. Tanpa sertifikat yang bisa dicek.",p:null,h:null,j:"Fujikawaguchiko",i:["Pilihan untuk mencoba hoto khas Yamanashi"],m:[],q:"T&T Fujiyama Halal Restaurant Fujikawaguchiko",ad:"Fujikawaguchiko, Yamanashi",s:"https://japantravel.navitime.com/en/area/jp/guide/NTJonry2519003-en/"},
-{id:"ht",a:"fuji",ic:"hoto",n:"Hoto Kenkyujo",w:"Hoto sayur dengan miso halal",t:3,b:"Hanya dua hoto sayurnya yang ditandai muslim friendly oleh Prefektur Yamanashi. Dapur dipakai bersama.",p:[2000,2500],h:[["12345","11:00-18:00"],["06","11:00-19:00"]],j:"8 mnt naik mobil dari St. Kawaguchiko",i:["Pesan vegetable hoto atau special vegetable hoto saja","Hoto biasa memakai miso yang bisa mengandung alkohol"],m:[["Vegetable hoto (miso halal)","±2.000"],["Special vegetable hoto (miso halal)","±2.500"]],q:"Hoto Kenkyujo, 2746-1 Kawaguchi, Fujikawaguchiko, Yamanashi",ad:"2746-1 Kawaguchi, Fujikawaguchiko",s:TJ},
-{id:"mtm",a:"fuji",ic:"grill",n:"Mt.MEAT",w:"Yakiniku wagyu dekat stasiun",t:3,b:"Hanya sebagian potongan dagingnya halal, menurut pernyataan toko.",p:[5900,14800],h:[["023456","12:00-23:00"]],j:"Dekat St. Kawaguchiko, lantai 3",i:["Tutup Senin","Tanyakan potongan mana yang halal","Tamu muslim bisa salat di Idaten Bettei"],m:[["Paha ayam halal",980],["Set Fifth Station",5900],["Set Eighth Station",9900]],q:"Mt.MEAT, 3486 Funatsu, Fujikawaguchiko, Yamanashi",ad:"3F, 3486 Funatsu, Fujikawaguchiko",s:TJ},
-{id:"trk",a:"fuji",ic:"chicken",n:"Torikko",w:"Ayam panggang",t:3,al:1,b:"16 menunya ditandai muslim friendly oleh prefektur, tetapi cara penyembelihan ayamnya tidak disebut.",p:null,h:[["01456","17:00-22:00"]],j:"Fujikawaguchiko",i:["Tutup Selasa dan Rabu","Tanyakan apakah ayamnya halal"],m:[],q:"Torikko, 3265-2 Funatsu, Fujikawaguchiko, Yamanashi",ad:"3265-2 Funatsu, Fujikawaguchiko",s:TJ},
-{id:"szn",a:"fuji",ic:"cafe",n:"Fujimusubi Cafe Sazanami",w:"Kafe: set tahu dan hoto",t:3,al:1,b:"Hanya set yudofu dan set hoto yang ditandai muslim friendly. Dapur dipakai bersama.",p:null,h:[["1245","09:30-21:00"],["06","07:30-21:00"]],j:"Dekat Danau Kawaguchiko",i:["Tutup Rabu","Pesanan terakhir 20:00"],m:[],q:"Fujimusubi Cafe Sazanami, 4011 Funatsu, Fujikawaguchiko, Yamanashi",ad:"4011 Funatsu, Fujikawaguchiko",s:TJ},
-/* SAPPORO */
-{id:"sts",a:"sapporo",ic:"ramen",n:"Shinjuku-Tei Sapporo",w:"Ramen wagyu di Susukino",t:1,b:"Bersertifikat halal, menurut Halal Gourmet Japan.",p:[3000,4000],h:[["01456","12:00-21:00"]],j:"5 mnt dari St. Hosui-Susukino",i:["Tutup Selasa dan Rabu","Ada ruang salat","Reservasi lewat TableCheck"],m:[],q:"Halal Wagyu Ramen Shinjuku-Tei Sapporo, Minami 3 Johigashi 1-6, Chuo Ward, Sapporo",ad:"2F, Minami 3-jo Higashi 1-6, Sapporo",s:"https://halalgourmet.jp/restaurant/108547"},
-{id:"wrj",a:"sapporo",ic:"curry",n:"Warung Jawa",w:"Rendang, sate, mi goreng",t:2,b:"Pemilik dan koki muslim, tanpa alkohol. Lembaga sertifikasi tidak disebut.",g:[4.1,155],p:[1000,1300],h:[[W,"12:00-20:00"]],j:"Kita-ku, 1 mnt dari Masjid Sapporo",i:["Ada ruang salat","Ada sumber yang menulis tutup Minggu dan hari libur","Telepon dulu: 080-5593-2525"],m:[["Sate, 5 tusuk",1000],["Mi goreng",1000],["Rendang semur ayam + nasi",1300]],mn:"Harga dari menu pesan-antar lama.",q:"Warung Jawa, Kita 14 Jonishi 3-1-15, Kita Ward, Sapporo",ad:"Zeus Bldg. B1F, Kita 14-jo Nishi 3-1-15, Sapporo",s:NH},
-{id:"gsp",a:"sapporo",ic:"ramen",n:"Gyumon Sapporo",w:"Ramen dan sukiyaki wagyu",t:2,b:"Situs resminya menyebut wagyu A5 halal, lembaga sertifikasi tidak disebut.",p:[2190,7690],h:[[W,"12:00-22:00"]],j:"Susukino",i:["Buka setiap hari"],m:[["Giant crispy karaage ramen",2190],["Gyukatsu + udang, set besar",7690]],mn:"Harga dari pengunjung, Januari 2026.",q:"Gyumon Sapporo, Minami 5 Jonishi 3-8, Chuo Ward, Sapporo",ad:"N Grande Bldg. B1F, Minami 5-jo Nishi 3-8, Sapporo",s:"https://gyumon-group.com/shop/ramen-sukiyaki-sapporo/"},
-{id:"ykm",a:"sapporo",ic:"ramen",n:"Yukimiyako",w:"Ramen, shabu-shabu wagyu, sushi",t:2,b:"Pemilik menyatakan halal lewat nama restorannya, tanpa sertifikat.",p:null,h:[["1","10:30-14:00","17:00-22:00"],["0456","10:30-14:00"]],j:"Susukino",i:["Tutup Selasa dan Rabu","Jam malam selain Senin belum pasti"],m:[],q:"Halal Ramen Yukimiyako, Minami 6 Jonishi 4-4-1, Chuo Ward, Sapporo",ad:"4F-B, Minami 6-jo Nishi 4-4-1, Sapporo",s:"https://halalgourmet.jp/restaurant/469002"},
-{id:"lle",a:"sapporo",ic:"kebab",n:"Lale",w:"Masakan dan kafe Turki",t:2,b:"Pemilik dan koki muslim, daging halal. Satu direktori menulis bersertifikat tanpa nama lembaga.",g:[4.4,301],p:null,h:[[W,"11:30-14:00","17:30-22:00"]],j:"Minami 6 Nishi 14, barat Susukino",i:[],m:[],q:"Lale Turkish Cafe & Restaurant, Minami 6 Jonishi 14-1-20, Sapporo",ad:"1F, Minami 6-jo Nishi 14-1-20, Sapporo",s:HT},
-{id:"dwt",a:"sapporo",ic:"curry",n:"Dawat Cafe",w:"Kari India dan cheese naan",t:2,b:"Pemilik dan koki muslim, daging halal, tanpa alkohol.",p:null,h:null,j:"Kita-ku, dekat Universitas Hokkaido",i:["Juga menjual daging dan bumbu halal"],m:[],q:"Dawat Cafe, Kita 17 Jonishi 4-1-11, Kita Ward, Sapporo",ad:"Kita 17-jo Nishi 4-1-11, Sapporo",s:HT},
-{id:"amn",a:"sapporo",ic:"curry",n:"Ammo Night",w:"Masakan Pakistan",t:2,b:"Pemilik dan koki muslim, daging halal, tanpa alkohol.",p:null,h:null,j:"Kita-ku, Sapporo",i:["Ada ruang salat"],m:[],q:"Ammo Night Pakistani restaurant Kita Ward Sapporo",ad:"Kita-ku, Sapporo",s:HT},
-{id:"tjm",a:"sapporo",ic:"curry",n:"Taj Mahal Sapporo Factory",w:"Kari India di mal",t:2,b:"Situs grupnya menyatakan semua dagingnya halal, tanpa nama lembaga.",p:null,h:null,j:"Mal Sapporo Factory",i:["Tanyakan soal alkohol"],m:[],q:"Taj Mahal Sapporo Factory, Kita 2 Johigashi 4, Sapporo",ad:"Kita 2-jo Higashi 4, Sapporo",s:NH},
-{id:"gsk",a:"sapporo",ic:"grill",n:"Gyumon Gyukatsu Susukino",w:"Gyukatsu dan ramen wagyu",t:3,b:"Situs resminya menulis \"pilihan halal dan vegan tersedia\", jadi tidak semua menu.",p:null,h:[[W,"12:00-22:00"]],j:"Susukino",i:["Minta menu halal"],m:[],q:"Gyumon Sapporo Susukino, Minami 4 Jonishi 3-1-3, Sapporo",ad:"4F, Minami 4-jo Nishi 3-1-3, Sapporo",s:"https://gyumon-group.com/shop/ramen-susukino/"},
-{id:"fk",a:"sapporo",ic:"ramen",n:"Fukunoki",w:"Ramen tomat ayam dan udang",t:3,al:1,b:"Memakai ayam bersertifikat halal dan tanpa babi, tetapi dapurnya tidak khusus halal.",p:[1500,1900],h:[["03456","11:30-14:30","17:00-20:30"]],j:"Dekat St. Nishi 11-chome",i:["Tutup Senin dan Selasa"],m:[["Tomato Noodle",1543],["Shrimp Jarashi",1840],["Vege Tomato Noodle",1866]],mn:"Harga dari menu pesan-antar, di tempat bisa sedikit lebih murah.",q:"Fukunoki ramen, Minami 4 Jonishi 10 Chome, Chuo Ward, Sapporo",ad:"Minami 4-jo Nishi 10-chome, Sapporo",s:NH},
-{id:"ic",a:"sapporo",ic:"ramen",n:"Ramen Sapporo Ichiryuan",w:"Miso ramen versi halal",t:3,b:"Ada menu halal, tetapi restoran juga menjual menu non-halal.",p:[2000,2000],h:[["03456","11:00-15:00","17:00-21:00"],["1","11:00-15:00"]],j:"5 mnt dari JR Sapporo",i:["Senin siang saja, Selasa tutup","Minta menu halal","Reservasi sehari sebelumnya"],m:[["Halal miso ramen",2000]],mn:"Harga 2025.",cr:"Kursinya sedikit dan sering antre. Dibatasi 200 porsi per hari.",q:"Ramen Sapporo Ichiryuan, Hokuren Building, Kita 4 Jonishi 1, Sapporo",ad:"Hokuren Bldg B1F, Kita 4-jo Nishi 1, Sapporo",s:"https://halalfoodinjapan.com/feature/51"},
-{id:"hry",a:"sapporo",ic:"ramen",n:"Horyu",w:"Miso ramen khas Sapporo",t:3,b:"Memakai daging halal untuk menu muslimnya, menurut Hokkaido Tour.",p:null,h:null,j:"Susukino",i:["Minta menu halal"],m:[],q:"Sapporo Ramen Horyu, Minami 6 Jonishi 3, Chuo Ward, Sapporo",ad:"Minami 6-jo Nishi 3-chome, Sapporo",s:HT},
-{id:"mrc",a:"sapporo",ic:"curry",n:"Mirch",w:"Kari India, buka sejak 1982",t:3,b:"Koki muslim dan ada menu khusus muslim, menurut Halal Gourmet Japan. Situsnya sendiri tidak menyebut halal.",p:null,h:null,j:"Minami 5 Nishi 20",i:[],m:[],q:"India Curry Mirch, Minami 5 Jonishi 20, Chuo Ward, Sapporo",ad:"Minami 5-jo Nishi 20-chome, Sapporo",s:HG},
-{id:"chd",a:"sapporo",ic:"curry",n:"Spice Dining Chandama",w:"Kari India",t:3,al:1,b:"Situsnya menyatakan makanannya halal, tanpa sapi dan babi.",p:null,h:null,j:"Barat St. Sapporo",i:["Ada ruang salat, menurut Hokkaido Tour"],m:[],q:"Spice Dining Chandama, Kita 3 Jonishi 7, Sapporo",ad:"Kita 3-jo Nishi 7-chome, Sapporo",s:NH},
-{id:"kb",a:"sapporo",ic:"grill",n:"Kirin Beer-en Honkan",w:"Jingisukan (domba panggang)",t:3,al:1,b:"Jingisukannya disebut halal oleh Halal Media Japan. Konfirmasi ke staf.",p:[4000,5000],pe:1,h:[[W,"11:30-22:00"]],j:"Dekat St. Nakajima-koen",i:["Jam buka dari info lama, cek dulu"],m:[],q:"Kirin Beer-en Honkan Nakajima Koen, Minami 10 Jonishi 1-1-60, Sapporo",ad:"Minami 10-jo Nishi 1-1-60, Sapporo",s:"https://www.halalmedia.jp/?p=25675"},
-{id:"dn",a:"sapporo",ic:"don",n:"Donburichaya Nijo",w:"Donburi seafood, cocok untuk sarapan",t:3,b:"Tanpa babi, dan menu muslimnya tanpa alkohol. Tidak bersertifikat, dapur tidak khusus halal.",p:[1500,3000],pe:1,h:[[W,"07:30-17:30"]],j:"Pasar Nijo, dekat Susukino",i:["Minta menu muslim-friendly dan kecap halal","Jam buka dari info lama, cek dulu"],m:[],q:"Donburi Chaya Nijo Market, Minami 3 Johigashi 1-7, Sapporo",ad:"Minami 3-jo Higashi 1-7, Sapporo",s:NH},
-{id:"kbh",a:"sapporo",ic:"kebab",n:"The Kebab Hiragishi",w:"Kebab Turki",t:4,b:"Hokkaido Tour menulis pemiliknya muslim, tetapi Halal Navi belum bisa memastikan dagingnya.",g:[4.3,174],p:null,h:null,j:"Hiragishi, Toyohira-ku",i:["Tanya di kasir"],m:[],q:"The Kebab Hiragishi Sapporo",ad:"Hiragishi, Toyohira-ku, Sapporo",s:NH},
-/* FURANO */
-{id:"pz",a:"furano",ic:"pizza",n:"Furano Pizza Factory",w:"Pizza Napoli dengan keju Furano",t:2,b:"Tercatat bersertifikat di Halal Food in Japan, tetapi lembaganya tidak disebut.",p:[1000,2000],pe:1,h:[[W,"10:30-16:00"]],j:"9 mnt naik mobil dari St. Furano",i:["Tercatat punya ruang salat","Tanyakan ke operator tur apakah mampir ke sini"],m:[["Pizza","±1.000"]],mn:"Harga dari ulasan pengunjung.",q:"Furano Cheese Factory Pizza Factory, Furano",ad:"Naka 5-ku, Furano, Hokkaido",s:"https://www.halalfoodinjapan.com/en/restaurant/Hokkaido/AREAL5800/AREAM5803/R10804/"},
-{id:"npl",a:"furano",ic:"curry",n:"Nepal Dining",w:"Kari Nepal, momo, soup curry",t:3,b:"Situs resminya menulis ada pilihan halal-friendly dan tempat salat.",p:null,h:[["012456","11:00-15:00","17:00-21:00"]],j:"Nakafurano, Route 237",i:["Tutup Rabu","Menerima rombongan dan bus tur"],m:[],q:"Nepal Dining Nakafurano, Akatsukimachi 3-19, Hokkaido",ad:"Akatsukimachi 3-19, Nakafurano, Hokkaido",s:"https://nepal-dining.com/"},
-/* OTARU */
-{id:"do",a:"otaru",ic:"don",n:"Donburichaya Otaru",w:"Donburi salmon dan seafood",t:3,b:"Tanpa babi, dan menu muslimnya tanpa alkohol. Tidak bersertifikat, dapur tidak khusus halal.",p:[2000,2000],h:[[W,"11:30-16:00"]],j:"15 mnt dari St. Minami-Otaru",i:["Pesanan terakhir 15:30","Ada ruang salat","Minta buku menu muslim-friendly"],m:[["Toro salmon don","±2.000"],["Grilled salmon don","±2.000"]],q:"Donburi Chaya Otaru Sakaimachi, 3-24 Sakaimachi, Otaru",ad:"3-24 Sakaimachi, Otaru",s:"https://gurunavi.com/en/ha3n802/rst"},
-{id:"krk",a:"otaru",ic:"hoto",n:"Otaru Kourakuen",w:"Makan malam Jepang di ryokan",t:3,b:"Bahan bersertifikat halal dan alat masak khusus halal, lembaganya tidak disebut.",p:null,h:null,j:"Asarigawa Onsen",i:["Pesan minimal 3 hari sebelumnya"],m:[],q:"Otaru Kourakuen Asarigawa Onsen Otaru",ad:"Asarigawa Onsen, Otaru",s:NH},
-/* ASAHIKAWA */
-{id:"tjb",a:"asahikawa",ic:"grill",n:"Taisetsu Ji-beer",w:"Jingisukan domba segar",t:3,al:1,b:"Domba bersertifikat halal, saus muslim-friendly, dan panggangan khusus tamu muslim.",p:[3240,4000],h:[[W,"11:30-13:45","17:00-22:00"]],j:"5 mnt dari St. Asahikawa",i:["Sebaiknya reservasi: info@ji-beer.com","Ini restoran bir, jadi alkohol disajikan"],m:[],q:"Taisetsu Ji-beer Kan, Miyashitadori 11, Asahikawa",ad:"Miyashita-dori 11-chome, Asahikawa",s:"https://halalgourmet.jp/restaurant/196986"},
-{id:"ik",a:"asahikawa",ic:"ramen",n:"Ramen Ichikura",w:"Okhotsk shoyu ramen kaldu ikan",t:3,b:"Ada ramen untuk tamu muslim tanpa lemak babi, menurut Halal Gourmet Japan. Situsnya sendiri tidak menyebut halal.",p:null,h:null,j:"10 mnt dari St. Asahikawa",i:["Pesan \"Okhotsk shoyu ramen\"","Jam buka belum pasti"],m:[],q:"Ganso Asahikawa Ramen Ichikura",ad:"Asahikawa, Hokkaido",s:HG},
-{id:"ykk",a:"asahikawa",ic:"hoto",n:"Soba Yukiya",w:"Soba dan tempura",t:4,b:"Halal Navi menandai belum terkonfirmasi. Situsnya tidak menyebut halal.",p:null,h:null,j:"Dekat St. Asahikawa",i:["Tanyakan apakah kuahnya memakai mirin"],m:[],q:"Soba Yukiya Asahikawa",ad:"Asahikawa, Hokkaido",s:NH},
-/* CHITOSE */
-{id:"dc",a:"chitose",ic:"don",n:"Donburichaya New Chitose",w:"Donburi seafood sebelum terbang",t:3,b:"Tanpa babi, dan menu muslimnya tanpa alkohol. Tidak bersertifikat, dapur tidak khusus halal.",p:null,h:[[W,"10:30-20:30"]],j:"Lantai 3 terminal domestik",i:["Jam buka dari info lama, cek dulu","Tidak ada ruang salat di restoran ini"],m:[],q:"Donburi Chaya New Chitose Airport Domestic Terminal",ad:"3F Terminal Domestik, Bandara New Chitose",s:NH},
-{id:"tif",a:"chitose",ic:"curry",n:"Thee Tiffin",w:"Kari India di Kota Chitose",t:3,b:"Menyajikan daging halal, menurut Hokkaido Tour.",p:null,h:null,j:"Kota Chitose, di luar bandara",i:["Hanya cocok kalau ada waktu keluar bandara"],m:[],q:"Thee Tiffin Chitose Hokkaido",ad:"Chitose, Hokkaido",s:HT}
-];
-const PRAY={okubo:["Shin-Okubo Musalla","Shin-Okubo Mosque, 2-10-8 Hyakunincho, Tokyo"],ueno:["Masjid Assalaam Okachimachi","Masjid Assalaam Okachimachi Tokyo"],fuji:["Fuji Kawaguchiko Masjid","Fuji Kawaguchiko Masjid, 6713-17 Funatsu, Fujikawaguchiko"],sapporo:["Masjid Sapporo","Sapporo Masjid, Kita 14 Jonishi 4-1-29, Sapporo"],otaru:["Masjid Otaru","Otaru Mosque, 5-4-27 Inaho, Otaru"],chitose:["Ruang salat terminal internasional, lantai 2","New Chitose Airport International Terminal prayer room"]};
-const DN=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TAGD={1:"Tercatat punya sertifikat halal. Minta lihat sertifikatnya kalau ragu.",2:"Dinyatakan halal, tetapi belum ada sertifikat yang bisa dicek.",3:"Tidak semua menunya halal. Bilang bahwa kamu memesan menu halal.",4:"Belum bisa dipastikan. Tanya staf sebelum memesan."};
+const FOOD={ramen:["Ramen","mi noodle udon"],chicken:["Ayam","chicken karaage goreng burger"],grill:["Yakiniku","daging bbq panggang steak sate wagyu"],curry:["Kari","curry india nasi biryani indonesia"],kebab:["Kebab","turki turkish"],don:["Sushi, donburi","seafood ikan tempura nasi"],hoto:["Hot pot","hoto sukiyaki kuah shabu"],cafe:["Kafe","cafe kopi burger"],pizza:["Pizza","keju"]};
+const DN=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"],W="0123456";
+const $=i=>document.getElementById(i),B=document.body;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const I=(p,c="")=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const SI={bm:'<path d="M7 4h10v16l-5-4-5 4z"/>',pin:'<path d="M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>',img:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 17 5-5 4 4 3-3 4 4"/>',sh:'<path d="M12 15V4m0 0L8 8m4-4 4 4M5 13v6h14v-6"/>',x:'<path d="m6 6 12 12M18 6 6 18"/>',
+t1:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/>',t2:'<circle cx="12" cy="12" r="9"/><path d="m8.500 12 2.500 2.500 4.500-5"/>',t3:'<path d="M7 3v7a2 2 0 0 0 4 0V3M9 12v9M17 3c-2 1-3 4-3 8h3v10"/>',t4:'<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.300-1 .8-1 1.700M12 17v.01"/>'};
+const tier=t=>`<span class="tier t${t}">${I(SI["t"+t])}${TAG[t]}</span>`;
 const yen=n=>typeof n==="number"?"¥"+n.toLocaleString("id-ID"):"¥"+n;
-const rp=n=>"Rp"+Math.round(n*114/1000)+"rb";
+const priceTxt=r=>r.p?(r.p[0]===r.p[1]?yen(r.p[0]):yen(r.p[0])+"–"+r.p[1].toLocaleString("id-ID")):"";
+const rp=n=>"Rp"+Math.round(n*114/1000).toLocaleString("id-ID")+" ribu";
+const star=r=>"★ "+r.g[0].toFixed(1).replace(".",",");
+const tgl=s=>{const d=new Date(s);return isNaN(d)?"":d.toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})};
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* Jam buka. Lewat tengah malam ditulis 25:30 dan seterusnya. */
 const mins=t=>{const[a,b]=t.split(":");return +a*60+ +b};
-const jst=()=>{const d=new Date(Date.now()+9*36e5);return{d:d.getUTCDay(),m:d.getUTCHours()*60+d.getUTCMinutes(),h:d.getUTCHours(),txt:DN[d.getUTCDay()].slice(0,3)+" "+String(d.getUTCHours()).padStart(2,"0")+":"+String(d.getUTCMinutes()).padStart(2,"0")}};
-const ranges=(r,day)=>{const o=[];for(const row of r.h||[])if(row[0].includes(day))for(const x of row.slice(1)){const[s,e]=x.split("-");o.push([mins(s),mins(e),s,e])}return o};
-const hm=t=>{const[a,b]=t.split(":");return t==="24:00"?t:String(a%24).padStart(2,"0")+":"+b};
-const all24=r=>r.h&&r.h[0][1]==="00:00-24:00";
-function status(r,now){
+const hm=m=>m===1440?"24:00":String(Math.floor(m/60)%24).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+const jst=()=>{const d=new Date(Date.now()+9*36e5);return{d:d.getUTCDay(),m:d.getUTCHours()*60+d.getUTCMinutes(),h:d.getUTCHours()}};
+const ranges=(r,d)=>{const o=[];for(const x of r.h||[])if(x[0].includes(String(d)))for(const y of x.slice(1)){const[s,e]=y.split("-");o.push([mins(s),mins(e)])}return o.sort((a,b)=>a[0]-b[0])};
+const openEnd=(r,d,m)=>{for(const x of ranges(r,(d+6)%7))if(m<x[1]-1440)return x[1]-1440;for(const x of ranges(r,d))if(m>=x[0]&&m<x[1])return x[1];return 0};
+function status(r,n){
   if(!r.h)return["","Cek jam buka"];
-  if(all24(r))return["open","Buka 24 jam"];
-  for(const x of ranges(r,String((now.d+6)%7)))if(x[1]>1440&&now.m<x[1]-1440)return["open","Buka, tutup "+hm(x[3])];
-  const t=ranges(r,String(now.d));
-  for(const x of t)if(now.m>=x[0]&&now.m<x[1])return["open","Buka, tutup "+hm(x[3])];
-  const l=t.find(x=>x[0]>now.m);if(l)return["shut","Tutup, buka "+l[2]];
-  for(let k=1;k<=7;k++){const d=(now.d+k)%7,n=ranges(r,String(d));if(n.length)return["shut","Buka "+(k===1?"besok":DN[d])+" "+n[0][2]]}
-  return["shut","Tutup"];
+  if(r.h[0][1]==="00:00-24:00"&&r.h[0][0].length===7)return["on","Buka 24 jam"];
+  const e=openEnd(r,n.d,n.m);if(e)return["on","Buka sampai "+hm(e)];
+  const l=ranges(r,n.d).find(x=>x[0]>n.m);if(l)return["","Buka lagi "+hm(l[0])];
+  for(let k=1;k<=7;k++){const d=(n.d+k)%7,g=ranges(r,d);if(g.length)return["","Buka "+(k===1?"besok ":DN[d]+" ")+hm(g[0][0])]}
+  return["","Tutup"];
 }
-/* Perkiraan pola umum jam makan di Jepang: 1 sepi, 2 sedang, 3 ramai */
-const level=h=>h===12?3:(h===18||h===19)?3:(h===11||h===13||h===17||h===20)?2:(h===7||h===8)?2:1;
-const pin='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
-const dir=r=>"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(r.q)+"&travelmode=transit";
-const place=r=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(r.q);
-const $=i=>document.getElementById(i);
-let area="all",fo=false,fc=false,tab="info",tier=0,qs="";
-const KW={ramen:"ramen mi noodle",chicken:"ayam chicken karaage goreng",kebab:"kebab turki",curry:"kari curry nasi",don:"donburi sushi seafood ikan",grill:"yakiniku daging bbq panggang",hoto:"hoto sukiyaki hot pot kuah",pizza:"pizza",cafe:"kafe cafe burger"};
-try{area=localStorage.getItem("halal-area")||"all"}catch(e){}
-const priceTxt=r=>r.p?(r.p[0]===r.p[1]?yen(r.p[0]):yen(r.p[0])+"–"+r.p[1].toLocaleString("id-ID")):"Cek harga";
+const dir=q=>"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(q)+"&travelmode=transit";
+const go=r=>dir(r.ll||r.q),photo=r=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(r.q);
 
-function drawList(){
-  const now=jst();$("clock").textContent=now.txt+" JST";
-  const openAll=R.filter(r=>status(r,now)[0]==="open").length;
-  $("openN").textContent=openAll;$("openL").textContent="dari "+R.length+" tempat buka sekarang (waktu Jepang)";
-  $("fOpen").setAttribute("aria-pressed",fo);$("fCheap").setAttribute("aria-pressed",fc);
-  $("areas").innerHTML=AREAS.map(([k,l,b])=>`<button class="ar" type="button" data-a="${k}" aria-pressed="${area===k}"><b>${b}</b><span>${l}</span></button>`).join("");
-  const base=r=>(area==="all"||r.a===area)&&(!fo||status(r,now)[0]==="open")&&(!fc||(r.p&&r.p[0]<=1500))&&(!qs||qs.split(/\s+/).every(w=>(r.n+" "+r.w+" "+KW[r.ic]+" "+r.m.map(x=>x[0]).join(" ")).toLowerCase().includes(w)));
-  const pool=R.filter(base),rs=pool.filter(r=>!tier||r.t===tier);
-  const price=(x,y)=>(x.p?x.p[0]:9e9)-(y.p?y.p[0]:9e9)||(y.g?y.g[1]:0)-(x.g?x.g[1]:0);
-  $("tiers").innerHTML=[0,1,2,3,4].map(k=>`<button class="ti" type="button" data-t="${k}" aria-pressed="${tier===k}">${k?TAG[k]:"Semua status"}<small>${k?pool.filter(r=>r.t===k).length:pool.length}</small></button>`).join("");
-  $("tdesc").textContent=tier?TAGD[tier]:"Pilih status untuk menyaring. Dasar status halal tiap tempat ada di halaman detailnya.";
-  const pr=PRAY[area];$("pray").innerHTML=pr?`<a class="pray" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(pr[1])}&travelmode=transit" target="_blank" rel="noopener"><span>Tempat salat di area ini<b>${esc(pr[0])}</b></span><span>Rute</span></a>`:"";
-  $("secT").textContent=area==="all"?"Semua area":AREAS.find(a=>a[0]===area)[1];
-  $("secN").textContent=rs.length+" tempat, termurah dulu";
-  const sel=location.hash.slice(3);
-  const card=r=>{const[c,t]=status(r,now);return `<button class="rc" type="button" data-id="${r.id}" aria-current="${sel===r.id}"><span class="ill">${IC[r.ic]}</span><span><h3>${esc(r.n)}</h3><p class="sub">${esc(r.w)}</p><span class="meta h${r.t}"><b>${TAG[r.t]}</b>${r.g?`<span class="st5">★ ${String(r.g[0].toFixed(1)).replace(".",",")} (${r.g[1].toLocaleString("id-ID")})</span>`:""}${r.al?"<span>Ada alkohol</span>":""}</span><span class="row"><span class="pr">${esc(priceTxt(r))}</span><span class="stt ${c}">${esc(t)}</span></span></span></button>`};
-  $("list").innerHTML=(area==="all"?AREAS.slice(1).map(([k,l])=>{const x=rs.filter(r=>r.a===k).sort(price);return x.length?`<h3 class="gh">${l}<small>${SUB[k]}</small></h3>`+x.map(card).join(""):""}).join(""):rs.sort(price).map(card).join(""))||`<p class="empty">Tidak ada tempat yang cocok. Coba hapus kata pencarian atau matikan salah satu filter.</p>`;
+/* Keadaan */
+let R=[],reg="tokyo",area="",at=null,tab=0,dt="info",saved=LS.get("halal-simpan",[]),seen=LS.get("halal-lihat",[]),ex=new Set(),qs="",depth=0,last=LS.get("halal-cek",0);
+const F={t:new Set(),ic:new Set(),open:false,cheap:false,noal:false,sort:"halal"};
+{const s=LS.get("halal-wilayah",null);if(s&&REG.some(x=>x[0]===s[0])){reg=s[0];area=A(s[1])?s[1]:""}}
+const nF=()=>F.t.size+F.ic.size+F.open+F.cheap+F.noal;
+
+function merge(){
+  R=(DATA?.places||[]).map(r=>({...r}));
+  if(KOM){for(const r of R)if(!r.h&&KOM.hours?.[r.id]){r.h=KOM.hours[r.id];r.hs=1}
+    const ids=new Set(R.map(r=>r.id));
+    for(const k of KOM.places||[])if(!ids.has(k.id)&&A(k.a)&&FOOD[k.ic])R.push({i:[],m:[],t:4,b:"Ditandai halal oleh kontributor OpenStreetMap. Belum kami cek.",s:k.s,os:1,p:null,h:null,...k})}
+  for(const r of R){r.hay=norm([r.n,r.w,A(r.a)[1],FOOD[r.ic].join(" "),TAG[r.t],r.p&&r.p[0]<=1500?"murah hemat":"",...r.m.map(x=>x[0]),...r.i].join(" "));r.nn=norm(r.n)}
+}
+/* Pencarian longgar: tanda baca, spasi, dan salah ketik kecil dimaafkan. */
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+const near=(a,b,k)=>{if(Math.abs(a.length-b.length)>k)return false;let o=[],p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])c[j]=Math.min(c[j],o[j-2]+1)}o=p;p=c}return p[b.length]<=k};
+function find(q){
+  const n=norm(q);if(!n)return[];const cp=n.replace(/ /g,""),ws=n.split(" ");
+  return R.map(r=>{const nc=r.nn.replace(/ /g,"");if(nc.includes(cp))return[r,nc.startsWith(cp)?0:1];
+    const hw=r.hay.split(" ");let s=2;for(const w of ws){if(hw.some(h=>h.startsWith(w)))continue;if(r.hay.includes(w)){s+=.5;continue}if(w.length>3&&hw.some(h=>near(w,h.slice(0,Math.max(w.length,h.length>w.length+1?w.length:h.length)),w.length>6?2:1))){s+=2;continue}return null}return[r,s]}).filter(Boolean).sort((a,b)=>a[1]-b[1]||rank(a[0],b[0])).map(x=>x[0]);
+}
+const price=(a,b)=>(a.p?a.p[0]:9e9)-(b.p?b.p[0]:9e9);
+const rank=(a,b)=>F.sort==="murah"?price(a,b)||a.t-b.t:a.t-b.t||(b.g?b.g[1]:0)-(a.g?a.g[1]:0)||price(a,b);
+const pass=(r,n)=>(!F.t.size||F.t.has(r.t))&&(!F.ic.size||F.ic.has(r.ic))&&(!F.open||openEnd(r,n.d,n.m))&&(!F.cheap||(r.p&&r.p[0]<=1500))&&(!F.noal||!r.al);
+
+const row=(r,n)=>{const[c,t]=status(r,n),s=saved.includes(r.id);return `<div class="row${location.hash==="#r-"+r.id?" cur":""}" data-id="${r.id}"><button class="open" type="button"><span class="ill">${IC[r.ic]}</span><span><h3>${esc(r.n)}</h3><p class="sub">${esc(r.w)}</p><span class="fx">${r.p?`<span class="pz">${priceTxt(r)}</span>`:""}<span class="st ${c}">${t}</span></span><span class="fx">${tier(r.t)}${r.g?`<span>${star(r)}</span>`:""}</span></span></button><button class="bm" type="button" aria-pressed="${s}" aria-label="${s?"Hapus":"Simpan"} ${esc(r.n)}">${I(SI.bm)}</button></div>`};
+const group=(rs,n,key)=>{const all=ex.has(key)||rs.length<=4,x=all?rs:rs.slice(0,3);return `<div class="grp">${x.map(r=>row(r,n)).join("")}${all?"":`<button class="more" type="button" data-ex="${key}">Lihat semua ${rs.length} tempat</button>`}</div>`};
+const head=(k,sub,extra="")=>`<div class="sec"><div><h2>${A(k)[1]}</h2><p>${sub}</p></div>${extra}</div>`;
+const put=(e,h)=>{if(e._h!==h){const y=e.scrollTop,x=e.querySelector(".chips")?.scrollLeft||0;e.innerHTML=e._h=h;e.scrollTop=y;const c=e.querySelector(".chips");if(c)c.scrollLeft=x}};
+
+function p0(n){
+  const inR=AREAS.filter(a=>a[2]===reg),pool=R.filter(r=>pass(r,n)),vis=inR.filter(a=>!area||a[0]===area);
+  const secs=vis.map(a=>{const rs=pool.filter(r=>r.a===a[0]).sort(rank);if(!rs.length)return"";const p=DATA.pray[a[0]];
+    if(area)ex.add("0"+a[0]);
+    return head(a[0],TRIP[a[0]]||a[3],p?`<a href="${dir(p[1])}" target="_blank" rel="noopener" aria-label="Rute ke ${esc(p[0])}">${I('<path d="M19 14.500A8 8 0 1 1 10.500 5a6.500 6.500 0 0 0 8.500 9.500z"/>')}Salat</a>`:"")+group(rs,n,"0"+a[0])}).join("");
+  const act=[...[...F.t].map(t=>["t",t,TAG[t]]),...[...F.ic].map(k=>["ic",k,FOOD[k][0]]),F.open&&["open","","Buka sekarang"],F.cheap&&["cheap","","Mulai ≤ ¥1.500"],F.noal&&["noal","","Tanpa alkohol"]].filter(Boolean);
+  const other=pool.length;
+  put($("p0"),`<h1 class="big">Makan halal<br>di Jepang</h1><p class="lead">${R.length} tempat makan. ${F.sort==="murah"?"Yang termurah di atas.":"Yang status halalnya paling jelas di atas."}</p>
+  <div class="seg" role="group" aria-label="Wilayah">${REG.map(([k,l])=>`<button type="button" data-reg="${k}" aria-pressed="${reg===k}">${l}</button>`).join("")}</div>
+  ${inR.length>1?`<div class="chips hs" role="group" aria-label="Area"><button class="chip" type="button" data-area="" aria-pressed="${!area}">Semua</button>${inR.map(a=>`<button class="chip" type="button" data-area="${a[0]}" aria-pressed="${area===a[0]}">${a[1]} <small>${pool.filter(r=>r.a===a[0]).length}</small></button>`).join("")}</div>`:""}
+  ${act.length?`<div class="act" role="group" aria-label="Saringan aktif">${act.map(x=>`<button class="chip" type="button" data-off="${x[0]}" data-v="${x[1]}" aria-label="Hapus saringan ${x[2]}">${x[2]}${I(SI.x)}</button>`).join("")}</div>`:""}
+  <div id="list">${secs||`<div class="empty"><b>Tidak ada yang cocok di sini</b><p>${other?`Ada ${other} tempat yang cocok di wilayah atau area lain.`:"Longgarkan saringannya supaya ada hasil."}</p><button class="btn" type="button" data-clear>Hapus semua saringan</button></div>`}</div>
+  ${LS.get("halal-tahan",0)?"":`<p class="hint">Tahan satu restoran untuk membuka pintasan rute, simpan, dan bagikan.</p>`}`);
+}
+function p1(n){
+  const h=at===null?n.h:at,m=at===null?n.m:at*60+30,cnt=[...Array(24)].map((_,i)=>R.filter(r=>openEnd(r,n.d,i*60+30)).length),mx=Math.max(...cnt,1);
+  const rs=R.filter(r=>openEnd(r,n.d,m)),nn={...n,m,h};
+  const el=$("p1");
+  if(!el.querySelector(".hb"))el.innerHTML=`<h1 class="big" id="oT"></h1><div class="now"><div class="n"><b id="oN"></b><span id="oL"></span></div><div class="hb"><div class="bars" aria-hidden="true">${"<i></i>".repeat(24)}</div><input type="range" id="oR" min="0" max="23" step="1" aria-label="Pilih jam"></div><div class="hx" aria-hidden="true"><span>0</span><span>6</span><span>12</span><span>18</span><span>23</span></div><button class="back2" id="oB" type="button"></button></div><div id="oList"></div>`;
+  $("oT").textContent=at===null?"Buka sekarang":"Buka jam "+String(at).padStart(2,"0")+":00";$("oN").textContent=rs.length;$("oL").textContent="tempat, "+DN[n.d]+" "+(at===null?hm(n.m):String(at).padStart(2,"0")+":30")+" waktu Jepang";
+  [...el.querySelectorAll(".bars i")].forEach((b,i)=>{b.style.height=cnt[i]/mx*100+"%";b.className=i===h?"sel":""});
+  const o=$("oR");if(document.activeElement!==o||at===null)o.value=h;o.setAttribute("aria-valuetext",h+":00, "+cnt[h]+" tempat buka");
+  $("oB").textContent=at===null?"Geser grafik untuk cek jam lain":"Kembali ke sekarang";
+  put($("oList"),AREAS.map(a=>{const x=rs.filter(r=>r.a===a[0]).sort(rank);return x.length?head(a[0],x.length+" buka")+group(x,nn,"1"+a[0]):""}).join("")||`<div class="empty"><b>Semua sedang tutup</b><p>Geser grafik ke jam makan berikutnya.</p></div>`);
+}
+function p2(n){
+  const rs=saved.map(id=>R.find(r=>r.id===id)).filter(Boolean),done=AREAS.filter(a=>rs.some(r=>r.a===a[0])),miss=AREAS.filter(a=>!done.includes(a));
+  put($("p2"),`<h1 class="big">Rencana makan</h1>
+  <div class="prog"><b>${done.length} dari ${AREAS.length} area sudah ada pilihan</b><div class="tr"><i style="width:${Math.max(4,done.length/AREAS.length*100)}%"></i></div></div>
+  ${rs.length?done.map(a=>head(a[0],TRIP[a[0]]||a[3])+`<div class="grp">${rs.filter(r=>r.a===a[0]).map(r=>row(r,n)).join("")}</div>`).join("")+`<button class="btn" type="button" id="shp">${I(SI.sh)}Bagikan rencana</button>`:`<div class="empty"><b>Belum ada yang disimpan</b><p>Ketuk tanda pita di sebelah nama restoran. Pilihanmu terkumpul di sini dan bisa dikirim ke keluarga.</p></div>`}
+  ${miss.length&&rs.length?`<div class="sec"><div><h2>Belum ada pilihan</h2><p>Ketuk untuk mencari di area itu.</p></div></div>`:miss.length?`<div class="sec"><div><h2>Mulai dari area</h2></div></div>`:""}<div class="act pl">${miss.map(a=>`<button class="chip" type="button" data-to="${a[0]}">${a[1]}</button>`).join("")}</div>`);
+}
+const hasPray=r=>r.i.some(x=>/^(Ada|Tercatat punya) ruang salat|^Sekalian salat/.test(x));
+function p3(n){
+  put($("p3"),`<h1 class="big">Tempat salat</h1><p class="lead">Masjid dan musala di area perjalanan, lalu restoran yang menyediakan ruang salat.</p>
+  <div class="sec"><div><h2>Masjid dan musala</h2></div></div><div class="grp">${AREAS.filter(a=>DATA.pray[a[0]]).map(a=>{const p=DATA.pray[a[0]];return `<a class="pr" href="${dir(p[1])}" target="_blank" rel="noopener"><span>${I('<path d="M19 14.500A8 8 0 1 1 10.500 5a6.500 6.500 0 0 0 8.500 9.500z"/>')}</span><span><b>${esc(p[0])}</b><em>${a[1]}</em></span><strong>Rute</strong></a>`}).join("")}</div>
+  ${AREAS.map(a=>{const x=R.filter(r=>r.a===a[0]&&hasPray(r)).sort(rank);return x.length?head(a[0],"Restoran dengan ruang salat")+group(x,n,"3"+a[0]):""}).join("")}`);
 }
 
-function hoursHTML(r,now){
-  if(!r.h)return `<p>Jam buka belum terverifikasi. Cek di Google Maps sebelum datang.</p>`;
-  return `<div class="hours">${[1,2,3,4,5,6,0].map(d=>{const g=ranges(r,String(d));return `<div class="${d===now.d?"now":""}"><span>${DN[d]}${d===now.d?" (hari ini)":""}</span><span class="${g.length?"":"x"}">${g.length?g.map(x=>x[2]+"–"+hm(x[3])).join(", "):"Tutup"}</span></div>`}).join("")}</div>`;
+/* Cari dan saring */
+function panel(){
+  const n=jst(),q=qs.trim(),ch=(k,v,l,on,c)=>`<button class="chip" type="button" data-f="${k}" data-v="${v}" aria-pressed="${!!on}">${l}${c===undefined?"":` <small>${c}</small>`}</button>`;
+  if(q){const rs=find(q);put($("gb"),rs.length?`<h2>${rs.length} hasil</h2><div class="grp">${rs.slice(0,30).map(r=>row(r,n)).join("")}</div>`:`<h2>Tidak ketemu "${esc(q)}"</h2><p>Coba nama makanan seperti ayam atau ramen, atau nama area seperti Ueno.</p>`)}
+  else{const rec=seen.map(id=>R.find(r=>r.id===id)).filter(Boolean).slice(0,3);
+    put($("gb"),`<h2>Jenis makanan</h2><div class="wrap">${Object.keys(FOOD).map(k=>`<button class="chip" type="button" data-f="ic" data-v="${k}" aria-pressed="${F.ic.has(k)}">${IC[k].replace("<svg ",'<svg class="f" ')}${FOOD[k][0]}</button>`).join("")}</div>
+    <h2>Status halal</h2><div class="wrap">${[1,2,3,4].map(t=>ch("t",t,TAG[t],F.t.has(t),R.filter(r=>r.t===t).length)).join("")}</div>
+    <h2>Syarat lain</h2><div class="wrap">${ch("open","","Buka sekarang",F.open)}${ch("cheap","","Mulai ≤ ¥1.500",F.cheap)}${ch("noal","","Tanpa alkohol",F.noal)}</div>
+    <h2>Urutkan</h2><div class="wrap">${ch("sort","halal","Halal paling jelas",F.sort==="halal")}${ch("sort","murah","Termurah",F.sort==="murah")}</div>
+    ${rec.length?`<h2>Terakhir dilihat</h2><div class="grp">${rec.map(r=>row(r,n)).join("")}</div>`:""}`)}
+  const c=R.filter(r=>pass(r,n)).length;$("show").hidden=!!q;$("show").textContent=nF()?(c?`Tampilkan ${c} tempat`:"Tidak ada yang cocok"):"Tampilkan semua tempat";
+  $("nb").hidden=!nF();$("nb").textContent=nF();
 }
-function crowdHTML(r,now){
-  if(!r.h)return `<p>Grafik belum bisa dibuat karena jam buka belum pasti.</p>`;
-  let day=now.d,g=ranges(r,String(day));
-  if(!g.length){for(let k=1;k<=7;k++){day=(now.d+k)%7;g=ranges(r,String(day));if(g.length)break}}
-  const hs=[];for(const x of g)for(let h=Math.floor(x[0]/60);h<Math.ceil(x[1]/60);h++)if(!hs.includes(h))hs.push(h);
-  hs.sort((a,b)=>a-b);
-  const lv=hs.map(level),mx=Math.max(...lv);
-  const peak=hs.filter((h,i)=>lv[i]===3);
-  const bars=hs.map((h,i)=>`<i class="l${lv[i]}${lv[i]===3?" pk":""}${day===now.d&&h%24===now.h?" cur":""}" style="height:${[0,30,62,100][lv[i]]}%" title="${h%24}:00"></i>`).join("");
-  const step=hs.length>16?3:hs.length>10?2:1;
-  const labels=hs.map((h,i)=>`<span>${i%step===0?h%24:""}</span>`).join("");
-  return `<p>${peak.length?"Biasanya paling ramai sekitar <b>"+peak.map(h=>h+":00").join(", ")+"</b>. Datang sebelum jam itu supaya tidak antre.":"Tidak ada jam makan puncak di jam bukanya."}</p>
-  <div class="chart" role="img" aria-label="Perkiraan keramaian per jam, ${DN[day]}">${bars}</div><div class="hrsx">${labels}</div>
-  <div class="lg"><span style="--c:var(--lime-2)">Sepi</span><span style="--c:var(--lime)">Sedang</span><span style="--c:var(--blk)">Ramai</span><span style="--c:var(--hot)">Jam sekarang</span></div>`;
-}
-function popHTML(r){
-  if(!r.g)return `<div class="blk"><h4>Seberapa populer</h4><p>Jumlah ulasan Google belum tercatat. Lihat di Google Maps lewat tombol "Foto".</p></div>`;
-  const n=r.g[1],lab=n>=2000?"Sangat populer, siap-siap antre":n>=500?"Populer":"Tidak terlalu ramai";
-  return `<div class="blk"><h4>Seberapa populer</h4><p><b>${lab}</b></p><div class="pop"><i style="width:${Math.min(100,Math.round(Math.log10(n)/Math.log10(16488)*100))}%"></i></div><p>★ ${String(r.g[0].toFixed(1)).replace(".",",")} dari ${n.toLocaleString("id-ID")} ulasan Google</p></div>`;
-}
-function drawDetail(){
-  const id=location.hash.startsWith("#r-")?location.hash.slice(3):"";
-  const r=R.find(x=>x.id===id);
-  document.body.classList.toggle("open",!!r);
-  if(!r){$("dbody").innerHTML="";$("cta").innerHTML="";return}
-  const now=jst(),[c,t]=status(r,now);
-  const peak=r.h?(()=>{const g=ranges(r,String(now.d)).length?ranges(r,String(now.d)):ranges(r,String((now.d+1)%7));return g.some(x=>x[0]<=12*60&&x[1]>12*60)?"12:00":g.some(x=>x[0]<=18*60&&x[1]>18*60)?"18:00":"–"})():"–";
-  const ar=AREAS.find(a=>a[0]===r.a)[1];
-  const panes={
-   info:`<div class="blk"><h4>Status halal</h4><p><b>${TAG[r.t]}.</b> ${esc(r.b)}</p><p style="color:var(--mute);font-size:14px;margin-top:6px">${TAGD[r.t]}</p>${r.al?`<p style="margin-top:8px"><b>Alkohol disajikan</b> di restoran ini.</p>`:""}</div>
-     ${r.i.length?`<div class="blk"><h4>Yang perlu diketahui</h4><div class="pts">${r.i.map(x=>`<p>${esc(x)}</p>`).join("")}</div></div>`:""}
-     <div class="blk"><h4>Akses dan alamat</h4><p>${esc(r.j)}</p><p style="color:var(--mute);margin-top:6px;font-size:14px">${esc(r.ad)}</p><button class="cp" type="button" data-q="${esc(r.q)}">Salin alamat</button></div>
-     <div class="blk"><h4>Sumber</h4><p><a href="${r.s}" target="_blank" rel="noopener">Buka sumber info</a></p></div>`,
-   jam:`${popHTML(r)}<div class="blk"><h4>Perkiraan jam ramai${r.h?", "+DN[ranges(r,String(now.d)).length?now.d:(now.d+1)%7]:""}</h4>${crowdHTML(r,now)}</div>
-     ${r.cr?`<div class="blk"><h4>Catatan keramaian</h4><p>${esc(r.cr)}</p></div>`:""}
-     <div class="blk"><h4>Jam buka</h4>${hoursHTML(r,now)}</div>
-     <p style="font-size:13px;color:var(--mute);margin-top:10px">Grafik jam ramai adalah perkiraan dari pola jam makan umum di Jepang, bukan data langsung restoran ini. Untuk keramaian asli, buka restoran di Google Maps lalu lihat bagian "Jam ramai".</p>`,
-   menu:`<div class="blk"><h4>Harga per orang</h4><p style="font-size:26px;font-weight:800;color:var(--ok)">${esc(priceTxt(r))}</p>${r.p?`<p style="color:var(--mute);font-size:14px">≈ ${rp(r.p[0])}${r.p[1]!==r.p[0]?"–"+rp(r.p[1]):""}${r.pe?", perkiraan":""}</p>`:""}</div>
-     <div class="blk"><h4>Menu</h4>${r.m.length?`<div class="menu">${r.m.map(([a,b])=>`<div><span>${esc(a)}</span><b>${esc(yen(b))}</b></div>`).join("")}</div>${r.mn?`<p style="font-size:13px;color:var(--mute);margin-top:8px">${esc(r.mn)}</p>`:""}`:`<p>Daftar menu dan harga per item belum tersedia. Lihat foto menu di Google Maps.</p>`}</div>`
-  };
-  $("dbody").innerHTML=`<div class="dtop"><button class="back" type="button" id="back" aria-label="Kembali ke daftar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><span>${esc(ar)}</span><span class="stt ${c}">${esc(t)}</span></div>
-  <div class="hero"><div><h2>${esc(r.n)}</h2><p>${esc(r.w)}</p><span class="halal">${TAG[r.t]}</span></div>${IC[r.ic]}</div>
-  <p class="ill-note">Ilustrasi jenis makanan. Foto asli restoran ada di tombol "Foto".</p>
-  <div class="tiles"><div class="tile"><b>${r.p?yen(r.p[0]):"–"}</b><span>Harga mulai</span></div><div class="tile"><b>${peak}</b><span>Perkiraan jam ramai</span></div><div class="tile"><b>${r.g?String(r.g[0].toFixed(1)).replace(".",","):"–"}</b><span>${r.g?r.g[1].toLocaleString("id-ID")+" ulasan Google":"Belum ada data ulasan"}</span></div></div>
-  <div class="tabs" role="tablist">${[["info","Info"],["jam","Jam & ramai"],["menu","Menu & harga"]].map(([k,l])=>`<button class="tab" role="tab" type="button" data-t="${k}" aria-selected="${tab===k}">${l}</button>`).join("")}</div>
-  <div class="pane" role="tabpanel">${panes[tab]}</div>`;
-  $("cta").innerHTML=`<a class="go" href="${dir(r)}" target="_blank" rel="noopener">${pin}Rute tercepat ke sini</a><a class="ph" href="${place(r)}" target="_blank" rel="noopener">Foto</a>`;
-}
-function draw(){drawList();drawDetail()}
 
-$("areas").addEventListener("click",e=>{const b=e.target.closest(".ar");if(!b)return;area=b.dataset.a;try{localStorage.setItem("halal-area",area)}catch(x){}const x0=$("areas").scrollLeft;drawList();$("areas").scrollLeft=x0});
-$("q").addEventListener("input",e=>{qs=e.target.value.trim().toLowerCase();drawList()});
-$("tiers").addEventListener("click",e=>{const b=e.target.closest(".ti");if(!b)return;tier=+b.dataset.t;const x=$("tiers").scrollLeft;drawList();$("tiers").scrollLeft=x});
-$("fOpen").addEventListener("click",()=>{fo=!fo;drawList()});
-$("fCheap").addEventListener("click",()=>{fc=!fc;drawList()});
-$("list").addEventListener("click",e=>{const b=e.target.closest(".rc");if(!b)return;tab="info";location.hash="r-"+b.dataset.id;$("det").scrollTop=0});
-$("det").addEventListener("click",async e=>{
-  if(e.target.closest("#back")){location.hash="";return}
-  const tb=e.target.closest(".tab");if(tb){tab=tb.dataset.t;drawDetail();return}
-  const cp=e.target.closest(".cp");if(cp){try{await navigator.clipboard.writeText(cp.dataset.q);cp.textContent="Alamat tersalin"}catch(x){cp.textContent="Gagal menyalin"}setTimeout(()=>cp.textContent="Salin alamat",1800)}
+/* Detail */
+const level=h=>{h%=24;return h===12||h===18||h===19?3:[7,8,11,13,17,20].includes(h)?2:1};
+function crowd(r,n){
+  if(!r.h)return"<p>Belum bisa diperkirakan karena jam bukanya belum pasti.</p>";
+  let d=n.d,g=ranges(r,d);for(let k=1;!g.length&&k<7;k++){d=(n.d+k)%7;g=ranges(r,d)}
+  const hs=[...new Set(g.flatMap(x=>{const o=[];for(let h=Math.floor(x[0]/60);h<Math.ceil(x[1]/60);h++)o.push(h);return o}))].sort((a,b)=>a-b),pk=hs.filter(h=>level(h)===3),st=hs.length>16?3:hs.length>10?2:1;
+  return `<p>${pk.length?`Kemungkinan paling ramai sekitar <b>${pk.map(h=>h%24+":00").join(", ")}</b>. Datang sebelum jam itu.`:"Tidak ada jam makan puncak di jam bukanya."}</p><div class="chart" role="img" aria-label="Perkiraan keramaian per jam, ${DN[d]}">${hs.map(h=>`<i class="l${level(h)}${d===n.d&&h===n.h?" cur":""}" style="height:${[0,28,60,100][level(h)]}%"></i>`).join("")}</div><div class="cx" aria-hidden="true">${hs.map((h,i)=>`<span>${i%st?"":h%24}</span>`).join("")}</div><div class="lg"><span style="--k:var(--lime-2)">Sepi</span><span style="--k:var(--lime)">Sedang</span><span style="--k:var(--blk)">Ramai</span></div><p class="q">Perkiraan dari pola jam makan umum di Jepang, bukan data langsung restoran ini. Data aslinya ada di Google Maps bagian Jam ramai.</p>`;
+}
+let shown="";
+function detail(id){
+  const r=R.find(x=>x.id===id);if(!r)return false;const n=jst(),[c,t]=status(r,n),s=saved.includes(id);
+  const pane={
+  info:`<div class="blk"><h2>Kenapa statusnya begitu</h2><p>${esc(r.b)}</p><p class="q">${TAGD[r.t]}</p>${r.al?`<p class="q" style="color:var(--warn);font-weight:600">Restoran ini menyajikan alkohol.</p>`:""}</div>
+  ${r.i.length?`<div class="blk"><h2>Sebelum datang</h2><ul class="pts">${r.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
+  <div class="blk"><h2>Alamat</h2><p>${esc(r.ad||r.q)}</p>${r.j?`<p class="q">${esc(r.j)}</p>`:""}<button class="chip" style="background:var(--bg);margin-top:10px" type="button" id="cp">Salin alamat</button></div>
+  <div class="blk"><h2>Sumber</h2><p><a href="${esc(r.s)}" target="_blank" rel="noopener">${r.os?"Lihat di OpenStreetMap":"Buka halaman sumber"}</a></p>${r.c?`<p class="q">Dicek ${tgl(r.c)}</p>`:""}</div>`,
+  jam:`<div class="blk"><h2>Jam buka</h2>${r.h?`<ul class="kv">${[1,2,3,4,5,6,0].map(d=>{const g=ranges(r,d);return `<li class="${d===n.d?"me":""}"><span>${DN[d]}${d===n.d?", hari ini":""}</span><span class="${g.length?"":"off"}">${g.length?g.map(x=>hm(x[0])+"–"+hm(x[1])).join(", "):"Tutup"}</span></li>`}).join("")}</ul>${r.hs?`<p class="q">Jam dari OpenStreetMap, belum kami cek.</p>`:""}<p class="q">Libur tahun baru bisa berbeda.</p>`:"<p>Belum terverifikasi. Cek di Google Maps lewat tombol foto sebelum berangkat.</p>"}</div><div class="blk"><h2>Perkiraan jam ramai</h2>${crowd(r,n)}</div>`,
+  menu:`<div class="blk"><h2>Harga per orang</h2>${r.p?`<p style="font-size:24px;font-weight:800;line-height:1.2">${priceTxt(r)}</p><p class="q">Sekitar ${rp(r.p[0])}${r.p[1]!==r.p[0]?" sampai "+rp(r.p[1]):""}${r.pe?". Harga ini perkiraan.":"."}</p>`:"<p>Belum ada harga yang terverifikasi.</p>"}</div>${r.m.length?`<div class="blk"><h2>Menu</h2><ul class="kv">${r.m.map(([a,b])=>`<li><span>${esc(a)}</span><b>${esc(yen(b))}</b></li>`).join("")}</ul>${r.mn?`<p class="q">${esc(r.mn)}</p>`:""}</div>`:`<div class="blk"><h2>Menu</h2><p>Belum ada daftar menu. Lihat foto menu dari pengunjung di Google Maps lewat tombol foto.</p></div>`}`};
+  const e=openEnd(r,n.d,n.m);
+  put($("dsc"),`<div class="hero"><div><h1>${esc(r.n)}</h1><p>${esc(r.w)}</p>${tier(r.t)}</div>${IC[r.ic]}</div>
+  <div class="facts"><div><b>${r.p?yen(r.p[0]):"–"}</b><span>${r.p?"Harga mulai":"Harga belum ada"}</span></div><div><b>${c?(e?hm(e):"24 jam"):r.h?"Tutup":"–"}</b><span>${c?(t==="Buka 24 jam"?"Selalu buka":"Buka sampai"):r.h?t:"Jam belum pasti"}</span></div><div><b>${r.g?star(r).slice(2):"–"}</b><span>${r.g?r.g[1].toLocaleString("id-ID")+" ulasan Google":"Rating belum ada"}</span></div></div>
+  <div class="seg" role="tablist" aria-label="Bagian detail">${[["info","Info"],["jam","Jam"],["menu","Harga"]].map(([k,l])=>`<button type="button" role="tab" data-dt="${k}" aria-selected="${dt===k}">${l}</button>`).join("")}</div>${pane[dt]}`);
+  $("dmini").textContent=r.n;$("dst").textContent=A(r.a)[1];
+  put($("cta"),`<a class="go" href="${go(r)}" target="_blank" rel="noopener">${I(SI.pin)}Rute ke sini</a><button class="rd" type="button" id="dbm" aria-pressed="${s}" aria-label="${s?"Hapus dari rencana":"Simpan ke rencana"}">${I(SI.bm)}</button><a class="rd" href="${photo(r)}" target="_blank" rel="noopener" aria-label="Lihat foto di Google Maps">${I(SI.img)}</a>`);
+  return true;
+}
+
+function drawer(){
+  const th=document.documentElement.dataset.theme||"";
+  put($("drawer"),`<h1>Data dan<br>pengaturan</h1>
+  <h2>Data restoran</h2><p>Dicek manual ${tgl(DATA.updated)}.${KOM?.checked?` Dicek otomatis ${tgl(KOM.checked)} lewat OpenStreetMap.`:""}</p>${RAW?`<button class="btn" type="button" id="sy">Cek pembaruan</button>`:""}
+  <h2>Arti status halal</h2><ul class="lgd">${[1,2,3,4].map(t=>`<li>${tier(t)}<p>${TAGD[t]}</p></li>`).join("")}</ul>
+  <h2>Tampilan</h2><div class="seg" role="group" aria-label="Tampilan">${[["","Ikut HP"],["light","Terang"],["dark","Gelap"]].map(([k,l])=>`<button type="button" data-th="${k}" aria-pressed="${th===k}">${l}</button>`).join("")}</div>
+  <div id="inst" hidden><h2>Pasang di HP</h2><p id="instT"></p><button class="btn" type="button" id="instB">Pasang</button></div>
+  <h2>Catatan</h2><p>Status halal, jam, dan harga bisa berubah. Cek ulang sehari sebelumnya, terutama sekitar tahun baru. Rupiah memakai kurs Rp114 per yen. Rating Google lewat Halal Navi dan Halal Food Maps.${DATA.removed?.length?` Tidak dicantumkan karena tercatat tutup permanen: ${DATA.removed.map(esc).join(", ")}.`:""} Data peta © kontributor OpenStreetMap.</p>`);
+  instUI();
+}
+
+/* Gambar ulang */
+function draw(){
+  if(!DATA)return;const n=jst();$("clock").textContent=DN[n.d].slice(0,3)+" "+hm(n.m)+" di Jepang";
+  [p0,p1,p2,p3][tab](n);clearTimeout(draw.t);draw.t=setTimeout(()=>[p0,p1,p2,p3].forEach((f,i)=>i!==tab&&f(n)),60);
+  if($("grow").classList.contains("on"))panel();else{$("nb").hidden=!nF();$("nb").textContent=nF()}
+  if(shown)detail(shown);title();
+}
+const TT=["Makan halal","Buka sekarang","Rencana makan","Tempat salat"];
+function title(){const y=$("p"+tab).scrollTop;$("bar").style.setProperty("--c",Math.min(1,Math.max(0,(y-24)/40)).toFixed(3));$("mini").textContent=tab===1&&$("oT")?$("oT").textContent:TT[tab]}
+let tT;const toast=s=>{const t=$("toast");t.textContent=s;t.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("on"),2600)};
+
+/* Rute layar lewat hash, supaya tombol kembali HP berfungsi */
+const push=h=>{depth++;location.hash=h},pop=()=>{if(depth>0){depth--;history.back()}else{history.replaceState(null,"",location.pathname+location.search);route()}};
+const wide=matchMedia("(min-width:960px)");
+function route(){
+  const h=location.hash.slice(1),d=h.startsWith("r-")?h.slice(2):"",cari=h==="cari"||(d&&$("grow").classList.contains("on"));
+  const g=$("grow"),was=g.classList.contains("on");g.classList.toggle("on",!!cari&&!(d&&wide.matches));g.inert=!g.classList.contains("on");$("scrim").classList.toggle("on",g.classList.contains("on"));
+  if(g.classList.contains("on")&&!was){panel();$("gb").scrollTop=0}if(was&&!g.classList.contains("on")){qs="";$("q").value="";$("q").blur()}
+  B.classList.toggle("menu",h==="menu");$("drawer").inert=h!=="menu";if(h==="menu"){drawer();$("drawer").scrollTop=0}
+  const ok=d&&DATA&&(d!==shown?($("dsc")._h="",detail(d)):true);if(ok&&d!==shown){shown=d;$("dsc").scrollTop=0;dbar();seen=[d,...seen.filter(x=>x!==d)].slice(0,6);LS.set("halal-lihat",seen)}
+  if(!ok)shown="";const D=$("det");D.style.transform="";$("left").style.transform="";D.classList.toggle("on",!!ok);D.inert=!ok;
+  $("left").inert=(!!ok&&!wide.matches)||h==="menu";
+  document.querySelectorAll(".row").forEach(x=>x.classList.toggle("cur",x.dataset.id===shown));
+  if(ok&&!wide.matches)$("bk").focus({preventScroll:true});
+}
+addEventListener("hashchange",()=>{closeCtx();route()});
+addEventListener("popstate",()=>{});
+
+/* Pager: geser antar-tab dengan indikator yang mengikuti jari */
+const pg=$("pager"),tb=[...document.querySelectorAll("#tabs button")];
+const soft=()=>matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
+const setTab=i=>{if(i===tab)return;tab=i;tb.forEach((b,k)=>{b.toggleAttribute("aria-current",false);if(k===i)b.setAttribute("aria-current","page");b.classList.toggle("on",k===i)});for(let k=0;k<4;k++)$("p"+k).inert=k!==i;shrink(false);[p0,p1,p2,p3][i](jst());title()};
+pg.addEventListener("scroll",()=>{const x=pg.scrollLeft/pg.clientWidth;$("tabs").style.setProperty("--x",x);setTab(Math.min(3,Math.max(0,Math.round(x))))},{passive:true});
+const toTab=i=>{if(i===tab)$("p"+i).scrollTo({top:0,behavior:soft()});else pg.scrollTo({left:i*pg.clientWidth,behavior:soft()})};
+tb.forEach((b,i)=>b.addEventListener("click",()=>toTab(i)));
+addEventListener("resize",()=>{pg.scrollTo({left:tab*pg.clientWidth,behavior:"instant"})});
+/* Mengecil saat scroll turun, kembali saat scroll naik */
+const shrink=v=>$("dock").classList.toggle("sm",v);
+for(let k=0;k<4;k++){const p=$("p"+k);let y=0,acc=0;p.addEventListener("scroll",()=>{const d=p.scrollTop-y;y=p.scrollTop;if(k!==tab)return;acc=Math.sign(d)===Math.sign(acc)?acc+d:d;if(y<40||acc<-18)shrink(false);else if(acc>18)shrink(true);title()},{passive:true});if(k)p.inert=true}
+const dbar=()=>{const y=$("dsc").scrollTop;$("dbar").style.setProperty("--c",Math.min(1,Math.max(0,(y-30)/50)).toFixed(3))};
+$("dsc").addEventListener("scroll",dbar,{passive:true});
+
+/* Geser ke kanan dari mana saja untuk kembali */
+{const D=$("det");let s=null;
+D.addEventListener("pointerdown",e=>{if(wide.matches||e.pointerType==="mouse"||!e.isPrimary)return;s={x:e.clientX,y:e.clientY,t:e.timeStamp,on:false,id:e.pointerId}});
+D.addEventListener("pointermove",e=>{if(!s||e.pointerId!==s.id)return;const dx=e.clientX-s.x,dy=e.clientY-s.y;if(!s.on){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){s=null;return}if(dx>12&&dx>Math.abs(dy)*1.300){s.on=true;D.setPointerCapture(e.pointerId);D.classList.add("drag");$("left").classList.add("drag")}else return}
+  const v=Math.max(0,dx);s.dx=v;D.style.transform=`translateX(${v}px)`;$("left").style.transform=`translateX(${-(1-v/innerWidth)*18}%)`});
+const end=e=>{if(!s)return;const q=s;s=null;if(!q.on)return;D.classList.remove("drag");$("left").classList.remove("drag");void D.offsetWidth;const v=q.dx/(e.timeStamp-q.t);if(e.type==="pointerup"&&(q.dx>innerWidth*.320||v>.500)){D.style.transform="translateX(100%)";$("left").style.transform="";pop()}else{D.style.transform="";$("left").style.transform=""}};
+D.addEventListener("pointerup",end);D.addEventListener("pointercancel",end);}
+
+/* Simpan, bagikan, tahan */
+function save(id,el){const r=R.find(x=>x.id===id),on=!saved.includes(id);saved=on?[...saved,id]:saved.filter(x=>x!==id);LS.set("halal-simpan",saved);draw();document.querySelectorAll(`.row[data-id="${CSS.escape(id)}"] .bm`).forEach(b=>on&&b.classList.add("pop"));if(on)navigator.vibrate?.(12);toast(on?r.n+" masuk rencana":r.n+" dihapus dari rencana")}
+async function share(title,text,url){if(navigator.share)try{await navigator.share({title,text,...(url?{url}:{})});return}catch(e){if(e.name==="AbortError")return}try{await navigator.clipboard.writeText(text+(url?"\n"+url:""));toast("Teks tersalin, tinggal tempel")}catch(e){toast("Tidak bisa membagikan dari sini")}}
+let hold=null,skip=false,ctxFrom=null;
+function openCtx(id){const r=R.find(x=>x.id===id);if(!r)return;ctxFrom=document.activeElement;LS.set("halal-tahan",1);navigator.vibrate?.(15);const s=saved.includes(id);
+  $("ctx").innerHTML=`<div class="ctx" role="dialog" aria-label="Pintasan ${esc(r.n)}"><div><div class="hd"><span class="ill">${IC[r.ic]}</span><span><b style="font-size:17px;line-height:1.250">${esc(r.n)}</b><br>${tier(r.t)}</span></div><ul><li><a href="${go(r)}" target="_blank" rel="noopener">${I(SI.pin)}Rute ke sini</a></li><li><button type="button" data-c="bm">${I(SI.bm)}${s?"Hapus dari rencana":"Simpan ke rencana"}</button></li><li><a href="${photo(r)}" target="_blank" rel="noopener">${I(SI.img)}Lihat foto</a></li><li><button type="button" data-c="sh">${I(SI.sh)}Bagikan</button></li></ul></div></div>`;
+  $("ctx").onclick=e=>{if(skip){skip=false;return}const c=e.target.closest("[data-c]")?.dataset.c;if(c==="bm")save(id);if(c==="sh")share(r.n,`${r.n}, ${TAG[r.t].toLowerCase()}. ${r.w}.${r.p?" "+priceTxt(r)+".":""}`,photo(r));if(c||e.target.closest("a")||e.target.classList.contains("ctx"))closeCtx()};
+  $("ctx").querySelector("a").focus({preventScroll:true})}
+function closeCtx(){if(!$("ctx").firstChild)return;$("ctx").innerHTML="";ctxFrom?.focus?.({preventScroll:true})}
+document.addEventListener("pointerdown",()=>{skip=false},true);
+$("left").addEventListener("pointerdown",e=>{const w=e.target.closest(".row .open");if(!w||e.button)return;const x=e.clientX,y=e.clientY;clearTimeout(hold?.t);hold={x,y,t:setTimeout(()=>{hold=null;skip=true;openCtx(w.parentNode.dataset.id)},480)}});
+const drop=()=>{clearTimeout(hold?.t);hold=null};
+$("left").addEventListener("pointermove",e=>{if(hold&&Math.hypot(e.clientX-hold.x,e.clientY-hold.y)>10)drop()});
+for(const v of["pointerup","pointercancel","pointerleave"])$("left").addEventListener(v,drop);
+$("left").addEventListener("scroll",drop,{capture:true,passive:true});
+$("left").addEventListener("contextmenu",e=>{const w=e.target.closest(".row");if(!w)return;e.preventDefault();drop();if(!$("ctx").firstChild){openCtx(w.dataset.id);skip=e.pointerType==="touch"}});
+
+/* Ketukan */
+const setArea=(rg,a)=>{reg=rg;area=a;LS.set("halal-wilayah",[reg,area])};
+$("left").addEventListener("click",e=>{
+  if(skip){skip=false;e.preventDefault();return}
+  const t=e.target.closest("button,a");if(!t)return;const d=t.dataset,w=t.closest(".row");
+  if(w){if(t.classList.contains("bm"))save(w.dataset.id);else{dt="info";shown==="" ?push("r-"+w.dataset.id):(location.hash==="#r-"+w.dataset.id||history.replaceState(null,"","#r-"+w.dataset.id),route())}return}
+  if(d.reg){setArea(d.reg,"");draw()}
+  else if("area"in d){setArea(reg,d.area);draw()}
+  else if(d.ex){ex.add(d.ex);draw()}
+  else if(d.off){d.off==="t"?F.t.delete(+d.v):d.off==="ic"?F.ic.delete(d.v):F[d.off]=false;draw()}
+  else if("clear"in d){F.t.clear();F.ic.clear();F.open=F.cheap=F.noal=false;draw()}
+  else if(d.f){if(d.f==="sort")F.sort=d.v;else if(d.f==="t"||d.f==="ic"){const v=d.f==="t"?+d.v:d.v,S=F[d.f];S.has(v)?S.delete(v):S.add(v)}else F[d.f]=!F[d.f];draw()}
+  else if(d.to){setArea(A(d.to)[2],d.to);draw();$("p0").scrollTop=0;toTab(0)}
+  else if(t.id==="oB"&&at!==null){at=null;draw()}
+  else if(t.id==="shp"){const rs=saved.map(i=>R.find(r=>r.id===i)).filter(Boolean);share("Rencana makan halal",AREAS.map(a=>{const x=rs.filter(r=>r.a===a[0]);return x.length?a[1]+"\n"+x.map(r=>`- ${r.n} (${TAG[r.t].toLowerCase()})${r.p?", "+priceTxt(r):""}\n  ${photo(r)}`).join("\n"):""}).filter(Boolean).join("\n\n"))}
 });
-addEventListener("hashchange",draw);
-addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("open"))location.hash=""});
-addEventListener("claude:export",e=>e.detail.setRows("#list",R.map(r=>({"Area":AREAS.find(a=>a[0]===r.a)[1],"Nama":r.n,"Menu":r.w,"Halal":TAG[r.t],"Dasar halal":r.b,"Alkohol":r.al?"Disajikan":"","Rating Google":r.g?r.g[0]+" ("+r.g[1]+")":"","Harga":priceTxt(r),"Akses":r.j,"Catatan":r.i.join("; "),"Alamat":r.ad,"Rute":dir(r)}))));
-draw();setInterval(draw,60000);
+$("left").addEventListener("input",e=>{if(e.target.id==="oR"){at=+e.target.value;p1(jst());title()}if(e.target.id==="q"){qs=e.target.value;$("gb").scrollTop=0;panel()}});
+$("fab").onclick=()=>push("cari");$("gx").onclick=$("scrim").onclick=()=>pop();$("mBtn").onclick=()=>push("menu");$("cover").onclick=()=>pop();$("bk").onclick=()=>pop();
+$("show").onclick=()=>{const n=jst(),x=R.filter(r=>pass(r,n));if(x.length&&!x.some(r=>A(r.a)[2]===reg&&(!area||r.a===area)))setArea(A(x[0].a)[2],"");draw();$("p0").scrollTop=0;pg.scrollTo({left:0,behavior:"instant"});pop()};
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur()});
+$("det").addEventListener("click",async e=>{const t=e.target.closest("button");if(!t)return;if(t.dataset.dt){dt=t.dataset.dt;detail(shown)}if(t.id==="dbm")save(shown);if(t.id==="cp"){try{await navigator.clipboard.writeText(R.find(x=>x.id===shown).q);toast("Alamat tersalin")}catch(x){toast("Alamat tidak bisa disalin")}}});
+$("drawer").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;if("th"in t.dataset){const v=t.dataset.th;v?document.documentElement.dataset.theme=v:delete document.documentElement.dataset.theme;LS.set("halal-tema",v);drawer()}if(t.id==="sy")sync(true);if(t.id==="instB")instGo()});
+addEventListener("keydown",e=>{if(e.key!=="Escape")return;if($("ctx").firstChild)closeCtx();else if(location.hash.length>1)pop()});
+{const v=window.visualViewport;if(v){const k=()=>document.documentElement.style.setProperty("--kb",Math.max(0,innerHeight-v.height-v.offsetTop)+"px");v.addEventListener("resize",k);v.addEventListener("scroll",k)}}
+
+/* Pasang di HP */
+let iev=null;const sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function instUI(){const x=$("inst");if(!x||sa||!RAW||!(iev||ios))return;x.hidden=false;$("instT").textContent=iev?"Buka dari layar utama, juga saat offline.":"Di Safari, ketuk Bagikan, lalu Tambah ke Layar Utama.";$("instB").hidden=!iev}
+async function instGo(){if(!iev)return;iev.prompt();await iev.userChoice;iev=null;$("inst").hidden=true}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();iev=e;instUI()});
+
+/* Pembaruan data: ambil versi terbaru tiap dibuka, simpan untuk offline */
+const getJ=async f=>{for(const u of[RAW+f+"?t="+Math.floor(Date.now()/3e5),f])try{const r=await fetch(u,{cache:"no-store",signal:AbortSignal.timeout(8000)});if(r.ok)return await r.json()}catch(e){}return null};
+let busy=false;
+async function sync(manual){
+  if(!RAW||busy)return;busy=true;if(manual)toast("Mengecek data terbaru");
+  const[a,k]=await Promise.all([getJ("data.json"),getJ("komunitas.json")]);let ch=0;
+  if(a?.places?.length&&a.pray&&(!DATA||a.rev>DATA.rev)){if(DATA){const o=new Map(DATA.places.map(r=>[r.id,JSON.stringify(r)]));ch+=a.places.filter(r=>o.get(r.id)!==JSON.stringify(r)).length+DATA.places.filter(r=>!a.places.some(x=>x.id===r.id)).length}DATA=a;LS.set("halal-data",a)}
+  if(k?.places&&k.checked!==KOM?.checked){if(KOM)ch+=k.places.filter(x=>!KOM.places.some(y=>y.id===x.id)).length;KOM=k;LS.set("halal-kom",k)}
+  busy=false;if(a||k){last=Date.now();LS.set("halal-cek",last)}
+  if(DATA){merge();draw();if(location.hash==="#menu")drawer();else if(location.hash&&!shown)route()}
+  if(ch)toast(ch+" data restoran diperbarui");else if(manual)toast(a||k?"Data sudah yang terbaru":"Belum tersambung ke internet");
 }
-</script>
-<div class="off" id="off" role="status" hidden>Offline: rute perlu internet</div>
-<script>
-(()=>{const $=i=>document.getElementById(i),sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
-const net=()=>{$("off").hidden=navigator.onLine};addEventListener("online",net);addEventListener("offline",net);net();
-if(!/^https?:$/.test(location.protocol))return;
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
-let gone=false;try{gone=localStorage.getItem("halal-pwa")==="x"}catch(e){}
-const hide=()=>{$("pwa").hidden=true};
-$("pwaX").onclick=()=>{hide();try{localStorage.setItem("halal-pwa","x")}catch(e){}};
-if(sa||gone)return;
-const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-if(ios){$("pwaT").textContent="Di Safari, ketuk Bagikan lalu Tambah ke Layar Utama.";$("pwaB").hidden=true;$("pwa").hidden=false}
-let ev;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;$("pwaT").textContent="Buka dari layar utama, juga saat offline.";$("pwa").hidden=false});
-$("pwaB").onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;hide()};
-addEventListener("appinstalled",hide)})();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){draw();if(Date.now()-last>36e5)sync()}});
+addEventListener("online",()=>{toast("Kembali online");sync()});addEventListener("offline",()=>toast("Offline. Daftar tetap bisa dibuka, rute perlu internet"));
+addEventListener("claude:export",e=>e.detail.setRows("#list",R.map(r=>({"Area":A(r.a)[1],"Nama":r.n,"Menu":r.w,"Halal":TAG[r.t],"Dasar halal":r.b,"Alkohol":r.al?"Disajikan":"","Rating Google":r.g?r.g[0]+" ("+r.g[1]+")":"","Harga":priceTxt(r),"Akses":r.j,"Catatan":r.i.join("; "),"Alamat":r.ad,"Rute":go(r)}))));
+
+/* Mulai */
+{const t=LS.get("halal-tema","");if(t)document.documentElement.dataset.theme=t;
+const d=RAW?LS.get("halal-data",null):null;if(d&&(!DATA||d.rev>DATA.rev))DATA=d;KOM=RAW?LS.get("halal-kom",null):null;
+tb[0].classList.add("on");
+if(DATA){merge();draw();route();sync()}
+else{put($("p0"),`<h1 class="big">Makan halal<br>di Jepang</h1><p class="lead">Memuat daftar restoran.</p>`);sync().then(()=>{if(!DATA)put($("p0"),`<h1 class="big">Makan halal<br>di Jepang</h1><div class="empty"><b>Daftar belum termuat</b><p>Sambungkan internet sekali, lalu buka lagi. Setelah itu daftarnya tersimpan di HP.</p></div>`);else route()})}
+setInterval(draw,60000);
+if(RAW&&"serviceWorker"in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{});}
+}
 </script>
 </body>
 </html>
