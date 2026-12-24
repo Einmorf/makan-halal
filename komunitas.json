@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-22",
+ "checked": "2026-12-24",
  "hours": {},
  "places": [
   {
@@ -86,6 +86,22 @@
    "s": "https://www.openstreetmap.org/node/11276618977"
   },
   {
+   "id": "osm-n12637205701",
+   "a": "ueno",
+   "ic": "don",
+   "n": "三休",
+   "w": "Masakan Jepang",
+   "t": 4,
+   "h": null,
+   "i": [],
+   "m": [],
+   "q": "三休 Tokyo",
+   "ll": "35.705739,139.771223",
+   "ad": "",
+   "j": "",
+   "s": "https://www.openstreetmap.org/node/12637205701"
+  },
+  {
    "id": "osm-n13356790953",
    "a": "fuji",
    "ic": "curry",
@@ -108,7 +124,7 @@
    "m": [],
    "q": "Kariamudhu Fujikawaguchiko",
    "ll": "35.492684,138.803836",
-   "ad": "6-28, 下吉田三丁目, 富士吉田市",
+   "ad": "6-28, 下吉田, 富士吉田市",
    "j": "",
    "s": "https://www.openstreetmap.org/node/13356790953"
   },
@@ -135,62 +151,6 @@
    "ad": "16-9 MGビル2F, 雷門一丁目, 台東区",
    "j": "",
    "s": "https://www.openstreetmap.org/node/13651521747"
-  },
-  {
-   "id": "osm-n14140294364",
-   "a": "asakusa",
-   "ic": "ramen",
-   "n": "Halal and Vegan Ramen Dattebayo!",
-   "w": "Ramen dan mi",
-   "t": 4,
-   "h": null,
-   "i": [],
-   "m": [],
-   "q": "Halal and Vegan Ramen Dattebayo! Tokyo",
-   "ll": "35.714801,139.801691",
-   "ad": "",
-   "j": "",
-   "s": "https://www.openstreetmap.org/node/14140294364"
-  },
-  {
-   "id": "osm-n14289390601",
-   "a": "asakusa",
-   "ic": "kebab",
-   "n": "Tadım Turkish Restaurant & Halal Kebab",
-   "w": "Kebab dan Timur Tengah",
-   "t": 4,
-   "h": [
-    [
-     "0123456",
-     "10:00-22:00"
-    ]
-   ],
-   "i": [
-    "Ditandai semua menunya halal",
-    "Jam dari OpenStreetMap, cek dulu"
-   ],
-   "m": [],
-   "q": "Tadım Turkish Restaurant & Halal Kebab Tokyo",
-   "ll": "35.724261,139.792821",
-   "ad": "30-11, 千束三丁目, 台東区",
-   "j": "",
-   "s": "https://www.openstreetmap.org/node/14289390601"
-  },
-  {
-   "id": "osm-n14418700501",
-   "a": "asakusa",
-   "ic": "don",
-   "n": "Saizan",
-   "w": "Masakan Jepang",
-   "t": 4,
-   "h": null,
-   "i": [],
-   "m": [],
-   "q": "Saizan Tokyo",
-   "ll": "35.711754,139.795000",
-   "ad": "21-3, 浅草一丁目, 台東区",
-   "j": "",
-   "s": "https://www.openstreetmap.org/node/14418700501"
   },
   {
    "id": "osm-n1916530505",
@@ -272,6 +232,29 @@
    "s": "https://www.openstreetmap.org/node/5006417796"
   },
   {
+   "id": "osm-n6056089229",
+   "a": "ueno",
+   "ic": "don",
+   "n": "CoCo ICHIBANYA",
+   "w": "Masakan Jepang",
+   "t": 4,
+   "h": [
+    [
+     "0123456",
+     "11:00-22:30"
+    ]
+   ],
+   "i": [
+    "Jam dari OpenStreetMap, cek dulu"
+   ],
+   "m": [],
+   "q": "CoCo ICHIBANYA Tokyo",
+   "ll": "35.700006,139.775279",
+   "ad": "",
+   "j": "",
+   "s": "https://www.openstreetmap.org/node/6056089229"
+  },
+  {
    "id": "osm-w88982688",
    "a": "ueno",
    "ic": "kebab",
@@ -283,7 +266,7 @@
    "m": [],
    "q": "Star Kebab Tokyo",
    "ll": "35.701377,139.770902",
-   "ad": "10, 外神田三丁目",
+   "ad": "10, 外神田",
    "j": "",
    "s": "https://www.openstreetmap.org/way/88982688"
   }
